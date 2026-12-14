@@ -44,7 +44,7 @@ img.ph{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}
 <div class="ver" id="ver"></div><main id="app"></main><nav id="nav"></nav><button class="fab" id="fab" data-a="fab" aria-label="Agregar">+</button><div id="undo"><span id="undot"></span><button class="s" data-a="undo">Deshacer</button></div><div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
-const VERSION="2.3.0";
+const VERSION="2.4.0";
 const GUIDE=[
 ["Inventarios","Aquí llevas el control de lo que hay. Todo se organiza así: grupo → lista (computadoras, toners…) → registros (cada equipo o artículo)."],
 ["Grupos y colores","Crea un grupo por cada lugar (por ejemplo CDA, CDB). Al crearlo escoges su color y, si quieres, copias las listas de otro grupo para no armarlas de nuevo. Con «Renombrar / color» lo cambias después."],
@@ -55,7 +55,7 @@ const GUIDE=[
 ["Ajustes","Está ordenado en secciones: toca el título para abrirla o cerrarla. Arriba siempre tienes el botón para descargar el respaldo."],
 ["Buscar","En Inventarios toca «🔍 Buscar» para buscar en todos los grupos y listas a la vez (sin importar mayúsculas ni acentos); al tocar un resultado se abre su lista ya filtrada. Dentro de cada lista también hay un buscador."],
 ["El botón Atrás","El botón (o gesto) de atrás del teléfono vuelve a la pantalla anterior o cierra la ventana abierta, en vez de cerrar la app."],
-["Mover entre listas y grupos","Toca un registro y escoge «Mover»: escoges el grupo y la lista destino (por ejemplo, de «PC en uso» a «PC dañadas», o de CDA a CDB). Si las casillas de las dos listas no coinciden, la app te muestra cuáles son y tú escoges qué hacer con cada una: agregarla a la lista destino, no llevarla, o pasar su valor a otra casilla del destino (por ejemplo, de RAM a MEMORIA). Si la lista tiene un campo Cantidad (stock), dices cuántos pasan: se resta en el origen y se suma en el destino. Todo queda en «Movimientos entre grupos», donde puedes filtrar por grupo de origen y de destino."],
+["Mover entre listas y grupos","Toca un registro y escoge «Mover»: escoges el grupo y la lista destino (por ejemplo, de «PC en uso» a «PC dañadas», o de CDA a CDB). Si las casillas de las dos listas no coinciden, la app te muestra cuáles son y tú escoges qué hacer con cada una: agregarla a la lista destino, no llevarla, o pasar su valor a otra casilla del destino (por ejemplo, de RAM a MEMORIA). Si la lista tiene un campo Cantidad (stock), dices cuántos pasan: se resta en el origen y se suma en el destino. Si el grupo de destino no tiene la lista, escoges «Crear una lista nueva en ese grupo» y le pones el nombre que quieras (te sugiere los que ya tienes). Todo queda en «Movimientos», donde puedes filtrar por grupo de origen y de destino."],
 ["Cantidad rápida y poco stock","En las listas con campo Cantidad, usa − y + para ajustar de uno en uno: el cambio queda pendiente y tienes que tocar «✔ Confirmar» (o «Cancelar») para que se guarde, así no se cambia nada por un toque accidental. También puedes tocar el número para escribir otro valor o sumar/restar 5, y lo confirmas. Si prefieres que cambie directo, apaga «Confirmar cambios de cantidad» en Ajustes. Al agregar o editar un registro puedes poner «Avisar cuando queden» (mínimo, por artículo): si la cantidad llega a ese número o baja de él, el registro se marca en rojo y sale un aviso arriba en Inventarios."],
 ["Ordenar y recordar","En cada lista, «Ordenar» te deja escoger el campo (nombre, modelo, ubicación…) y la dirección A→Z o Z→A. Al escribir en un campo de texto, la app te sugiere lo que ya has puesto antes. Al crear o editar campos, usa las flechas ↑ ↓ para cambiar su posición. En Inventarios y dentro de cada grupo hay un selector «Ordenar» para ver los grupos y las listas de la A a la Z, de la Z a la A, o como los creaste."],
 ["Mayúsculas","En Ajustes → Apariencia puedes activar o desactivar las mayúsculas del inventario."],
@@ -63,20 +63,22 @@ const GUIDE=[
 ["Importar un Excel o CSV","Toca el botón + de Inventarios y escoge «Importar Excel o CSV» (en un grupo hay un botón «⬆ Importar Excel», y dentro de una lista «⬆ Excel» para agregarle filas). Escoge el archivo .xlsx o .csv, la hoja y si la primera fila trae los títulos. Para una lista nueva, escoges el tipo de cada columna (texto, número o cantidad). Para una lista que ya existe, cada columna va a una casilla tuya, se crea una casilla nueva o no se importa. «Evitar duplicados» salta las filas que ya tienes. Si el archivo trae varias hojas, primero marcas cuáles quieres traer: cada una se crea como lista nueva (o se agrega a la que ya exista con ese nombre), y con «Configurar» ajustas las columnas de una hoja en particular."],
 ["Actualizar la app","Cuando abres la app con internet, siempre trae la versión más nueva; sin internet usa la copia que tiene guardada. Si ves un número de versión viejo en la esquina, ve a Ajustes → «🔄 Buscar actualización»: recarga la app desde internet sin tocar tus datos."],
 ["Los reportes","Los reportes ahora tienen su propia app, «Reportes». Si todavía te quedan reportes viejos guardados aquí, en Ajustes aparece la tarjeta «Reportes viejos»: los exportas para la otra app y, cuando confirmes que ya están allá, los borras de aquí."],
-["Equipos: prestados y dañados","Abre el registro de un equipo (en una lista sin cantidad) y usa «🤝 Prestar a otro grupo» o «🛠 Marcar dañado». En la pestaña «🔧 Equipos» ves todo junto: los prestados agrupados por el grupo donde están, con «↩ Devolver», y los dañados con «✔ Reparado». Cada cambio queda anotado en «Movimientos», y un equipo prestado o dañado no se puede mover hasta que lo devuelvas o lo repares."],
-["Alertas combinadas","Sirven para avisarte cuando el TOTAL de varios registros baje de un número, por ejemplo toners de varias marcas del mismo modelo. En una lista con cantidad, busca el modelo (ej. 101) y toca «🔔 Alerta con estos»; o ve a Ajustes → «Alertas combinadas». Pones el nombre, el mínimo y marcas los registros que cuentan. Cuando la suma llega al mínimo, sale en el aviso de poco stock."],
+["Equipos: prestados y dañados","Abre el registro de un equipo (en una lista sin cantidad) y usa «🤝 Prestar a otro grupo» o «🛠 Marcar dañado». En la pestaña «🔧 Equipos» ves todo junto: los prestados agrupados por el grupo donde están, con «↩ Devolver», y los dañados con «✔ Reparado». Cada cambio queda anotado en «Movimientos», y un equipo prestado o dañado no se puede mover hasta que lo devuelvas o lo repares. El detalle de cada equipo muestra su «📍 Recorrido»: el grupo de donde viene y cada traslado, préstamo o daño con su fecha."],
+["Alertas combinadas","Sirven para avisarte cuando el TOTAL de varios registros baje de un número, por ejemplo toners de varias marcas del mismo modelo. En una lista con cantidad, busca el modelo (ej. 101) y toca «🔔 Alerta con estos»; o ve a Ajustes → «Alertas combinadas». Pones el nombre, el mínimo y marcas los registros que cuentan. Cuando la suma llega al mínimo, sale en el aviso de poco stock. También puedes contar por tipo: en la alerta marcas un «🏷 Tipo» y suma todos los registros de ese tipo, aunque agregues más después."],
+["Tipos equivalentes","Sirven para tratar como «lo mismo» registros que se llaman distinto, por ejemplo un toner 105A y un HQ 105 2K. En una lista con cantidad, edita el registro y escribe su «Tipo equivalente» (ej. 105), o busca varios y toca «🏷 Tipo a estos». En Inventarios, el botón «🏷 Tipos» te muestra cuánto hay de cada tipo en total y por grupo, y desde ahí creas una alerta del tipo. El tipo viaja con el registro cuando lo mueves."],
+["Auditoría","En Inventarios → «📦 Movimientos» hay una pestaña «🧾 Auditoría» con todo lo que se hace: registros creados, editados y borrados, cambios de cantidad (de 10 a 5), movimientos, préstamos, daños, listas y grupos, importaciones y respaldos. Se filtra por acción y grupo, se busca por texto y se baja a Excel. Guarda las últimas 2.000 entradas, empezando desde esta versión."],
 ["Excel","En cada lista, «⬇ Excel» baja esa lista. Dentro de un grupo, «⬇ Excel del grupo» baja un solo archivo con una hoja por cada lista. Y con el botón + de Inventarios → «Excel de varias listas», marcas las listas que quieras (de cualquier grupo) y las bajas juntas en un mismo archivo, una hoja por lista. Si activas «🔎 Hoja de buscador», el Excel de un grupo o de varias listas trae una primera hoja BUSCADOR: escribes lo que buscas en la celda amarilla y salen todas las coincidencias de todas las hojas, con un enlace «Ir →» a cada registro. Funciona al abrir el archivo en Excel o LibreOffice con la edición activada. Hay que haber abierto la app con internet al menos una vez."],
 ["Respaldos","En Ajustes, «⬇ Descargar respaldo» guarda todo en un archivo. La app te recuerda hacerlo los viernes (o si pasaron 7 días). Para cargarlo, en Ajustes → «Cargar respaldos…» tienes tres opciones: «Traer de otro teléfono» te deja marcar qué grupos y listas quieres, sin borrar lo tuyo; «Combinar todo» trae todo sin borrar nada; «Restaurar este teléfono» deja el equipo igual al respaldo."],
 ["Pasar plantillas a otro equipo","«Descargar plantillas» o «Copiar código» pasa tus grupos, listas y plantillas (sin registros) a otro equipo."],
 ["Dónde se guardan los datos","Viven en el navegador de este equipo, no en internet. Por eso cada equipo guarda lo suyo y el respaldo es tu seguro. Si se borran los datos de Chrome, se pierden."],
 ["Apariencia y versión","En Ajustes escoges Oscuro, Claro o Automático. El número de versión sale en la esquina: si subes cambios y ese número cambia, ya cargó la actualización."]
 ];
-const LOG=[["2.3.0","Elegir qué hojas importar de un Excel, alertas de stock combinadas y apartado de Equipos (prestados y dañados)"],["2.2.0","Botón + en la pantalla principal, Ajustes en secciones, botones claros para cargar respaldos, guía de primer uso y columnas en pantallas anchas"],["2.1.0","Botón atrás de Android, buscador general y por lista, registros compactos con detalle, duplicar, deshacer al borrar y «plantillas» en lugar de «atajos»"],["2.0.0","La app queda solo para inventario: los reportes pasan a su propia app («Reportes»)"],["1.13.1","La app siempre busca la versión más nueva y botón «Buscar actualización»"],["1.13.0","Importar Excel o CSV y elegir qué agregar de un respaldo de otro teléfono"],["1.12.0","Al crear campos, se muestran los campos que ya usaste en otras listas"],["1.11.0","Descripción en las listas y casillas que no coinciden al mover (agregar, no llevar o pasar a otra casilla)"],["1.10.0","Hoja de buscador opcional en el Excel y confirmación de cambios de cantidad"],["1.9.0","Atajo desde una lista, orden alfabético, filtro de movimientos y textos «grupo»"],["1.8.0","Excel de varias listas en un solo archivo"],["1.7.0","Mover entre listas y sedes, orden, alerta de poco stock, sugerencias, flechas, mayúsculas y borrado con doble verificación"],["1.6.0","Botón de cámara, varias fotos por reporte, borrar fotos viejas y respaldo sin fotos"],["1.5.0","Guía de uso y movimientos de cantidades entre sedes"],["1.4.0","Tema oscuro grafito, colores por sede, botones más grandes y Excel azul"],["1.3.1","Confirmaciones dentro de la app (arregla borrar) y Excel con diseño"],["1.3.0","Grupos (sedes), atajos editables y Excel por grupo"],["1.2.2","Se muestra la versión en la esquina"],["1.2.1","Corrección para que las actualizaciones se carguen"],["1.2.0","Filtro de reportes por tipo"],["1.1.0","Combinar respaldos y recordatorio semanal"],["1.0.0","Inventarios, reportes y exportar a Excel"]];
+const LOG=[["2.4.0","Tipos equivalentes de toner (alertas por tipo), auditoría de todos los cambios, recorrido de cada equipo y nombre libre al crear una lista nueva al mover"],["2.3.0","Elegir qué hojas importar de un Excel, alertas de stock combinadas y apartado de Equipos (prestados y dañados)"],["2.2.0","Botón + en la pantalla principal, Ajustes en secciones, botones claros para cargar respaldos, guía de primer uso y columnas en pantallas anchas"],["2.1.0","Botón atrás de Android, buscador general y por lista, registros compactos con detalle, duplicar, deshacer al borrar y «plantillas» en lugar de «atajos»"],["2.0.0","La app queda solo para inventario: los reportes pasan a su propia app («Reportes»)"],["1.13.1","La app siempre busca la versión más nueva y botón «Buscar actualización»"],["1.13.0","Importar Excel o CSV y elegir qué agregar de un respaldo de otro teléfono"],["1.12.0","Al crear campos, se muestran los campos que ya usaste en otras listas"],["1.11.0","Descripción en las listas y casillas que no coinciden al mover (agregar, no llevar o pasar a otra casilla)"],["1.10.0","Hoja de buscador opcional en el Excel y confirmación de cambios de cantidad"],["1.9.0","Atajo desde una lista, orden alfabético, filtro de movimientos y textos «grupo»"],["1.8.0","Excel de varias listas en un solo archivo"],["1.7.0","Mover entre listas y sedes, orden, alerta de poco stock, sugerencias, flechas, mayúsculas y borrado con doble verificación"],["1.6.0","Botón de cámara, varias fotos por reporte, borrar fotos viejas y respaldo sin fotos"],["1.5.0","Guía de uso y movimientos de cantidades entre sedes"],["1.4.0","Tema oscuro grafito, colores por sede, botones más grandes y Excel azul"],["1.3.1","Confirmaciones dentro de la app (arregla borrar) y Excel con diseño"],["1.3.0","Grupos (sedes), atajos editables y Excel por grupo"],["1.2.2","Se muestra la versión en la esquina"],["1.2.1","Corrección para que las actualizaciones se carguen"],["1.2.0","Filtro de reportes por tipo"],["1.1.0","Combinar respaldos y recordatorio semanal"],["1.0.0","Inventarios, reportes y exportar a Excel"]];
 const KEY="invrep_v1";
-const DEF={tpls:[],recs:{},rtypes:["Error de sistema de facturación","Error de caja","Falla de equipo","Otro"],reps:[],groups:[],presets:null,moves:[],alerts:[],upInv:true,upRep:false,ord:"orig",cfq:true,srch:false,theme:"dark",lastBackup:"",snooze:""};
+const DEF={tpls:[],recs:{},rtypes:["Error de sistema de facturación","Error de caja","Falla de equipo","Otro"],reps:[],groups:[],presets:null,moves:[],alerts:[],audit:[],upInv:true,upRep:false,ord:"orig",cfq:true,srch:false,theme:"dark",lastBackup:"",snooze:""};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
-let V={mfo:"",mfd:"",grp:null,tab:"inv",tpl:null,modal:null,lq:"",gsq:"",search:false,sec:{}};
+let V={mfo:"",mfd:"",grp:null,tab:"inv",tpl:null,modal:null,lq:"",gsq:"",search:false,sec:{},types:false,mtab:"mov",auq:"",auk:"",aug:""};
 const $=s=>document.querySelector(s);
 const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -151,10 +153,10 @@ function due(){
 const ph=r=>r.photos||(r.photo?[r.photo]:[]);
 function photoStats(){let n=0,b=0;S.reps.forEach(r=>ph(r).forEach(u=>{n++;b+=u.length*.75}));return{n,mb:(b/1048576).toFixed(1)}}
 function banner(){return due()?`<div class="card" style="border-color:var(--ac)"><b>💾 ¿Hacemos el respaldo semanal?</b><div class="mu" style="margin:4px 0 10px">${S.lastBackup?"Último respaldo: "+S.lastBackup:"Todavía no has hecho ningún respaldo."}</div><div class="row"><button class="p" data-a="bkp">Hacer respaldo</button><button data-a="snooze">Más tarde</button></div></div>`:""}
-function doBackup(){dl("respaldo-"+ymd()+".json",new Blob([JSON.stringify({app:"invrep",...S,lastBackup:ymd(),ver:VERSION,saved:new Date().toISOString()})],{type:"application/json"}));S.lastBackup=ymd();save()}
+function doBackup(){aud("Respaldo","Respaldo descargado");dl("respaldo-"+ymd()+".json",new Blob([JSON.stringify({app:"invrep",...S,lastBackup:ymd(),ver:VERSION,saved:new Date().toISOString()})],{type:"application/json"}));S.lastBackup=ymd();save()}
 let HS=[],HI=-1;
-const navState=()=>({tab:V.tab,grp:V.grp||null,tpl:V.tpl||null,moves:!!V.moves,search:!!V.search,mod:V.modal?V.modal.k:""});
-const sameNav=(a,b)=>!!a&&!!b&&a.tab===b.tab&&a.grp===b.grp&&a.tpl===b.tpl&&a.moves===b.moves&&a.search===b.search&&a.mod===b.mod;
+const navState=()=>({tab:V.tab,grp:V.grp||null,tpl:V.tpl||null,moves:!!V.moves,search:!!V.search,types:!!V.types,mod:V.modal?V.modal.k:""});
+const sameNav=(a,b)=>!!a&&!!b&&a.tab===b.tab&&a.grp===b.grp&&a.tpl===b.tpl&&a.moves===b.moves&&a.search===b.search&&a.types===b.types&&a.mod===b.mod;
 function syncNav(){
   const s=navState();
   try{
@@ -162,25 +164,27 @@ function syncNav(){
     if(sameNav(s,HS[HI]))return;
     if(HI>0&&sameNav(s,HS[HI-1])){HI--;history.back();return}
     const c=HS[HI];
-    if(s.mod&&c.mod&&s.tab===c.tab&&s.grp===c.grp&&s.tpl===c.tpl&&s.moves===c.moves&&s.search===c.search){HS[HI]=s;history.replaceState({i:HI,...s},"");return}
+    if(s.mod&&c.mod&&s.tab===c.tab&&s.grp===c.grp&&s.tpl===c.tpl&&s.moves===c.moves&&s.search===c.search&&s.types===c.types){HS[HI]=s;history.replaceState({i:HI,...s},"");return}
     HS=HS.slice(0,HI+1);HS.push(s);HI++;history.pushState({i:HI,...s},"");
   }catch(e){}
 }
 window.addEventListener("popstate",e=>{
   const st=e.state;if(!st||st.i==null)return;
   if((V.tpl||null)!==(st.tpl||null))V.pend={};
-  V.tab=st.tab||"inv";V.grp=st.grp||null;V.tpl=st.tpl||null;V.moves=!!st.moves;V.search=!!st.search;V.modal=null;
+  V.tab=st.tab||"inv";V.grp=st.grp||null;V.tpl=st.tpl||null;V.moves=!!st.moves;V.search=!!st.search;V.types=!!st.types;V.modal=null;
   if(V.tpl&&!S.tpls.some(x=>x.id===V.tpl))V.tpl=null;
   if(V.grp&&V.grp!=="none"&&!S.groups.some(x=>x.id===V.grp))V.grp=null;
   HI=st.i;HS[HI]=navState();render();
 });
 function render(){
+  if(V.tpl&&!S.tpls.some(x=>x.id===V.tpl))V.tpl=null;
+  if(V.grp&&V.grp!=="none"&&!S.groups.some(x=>x.id===V.grp))V.grp=null;
   const _sh=$(".sheet"),_st=_sh?_sh.scrollTop:0;
   $("#nav").innerHTML=[["inv","📦 Inventarios"],["equ","🔧 Equipos"+(eqAll().length?" ("+eqAll().length+")":"")],["cfg","⚙️ Ajustes"]].map(([k,l])=>`<button class="${V.tab===k?"on":""}" data-a="tab" data-k="${k}">${l}</button>`).join("");
   $("#app").className=((V.tab==="inv"||V.tab==="equ")&&S.upInv?"upi":"");
   $("#app").innerHTML=banner()+(V.tab==="inv"?lowBanner():"")+(V.tab==="inv"?vInv():V.tab==="equ"?vEq():vCfg())+(V.modal?vModal():"");
   const _n=$(".sheet");if(_n&&_st)_n.scrollTop=_st;
-  const fb=$("#fab");if(fb)fb.style.display=(V.tab==="inv"&&!V.search&&!V.moves&&!V.tpl&&!V.grp&&!V.modal)?"block":"none";
+  const fb=$("#fab");if(fb)fb.style.display=(V.tab==="inv"&&!V.search&&!V.moves&&!V.types&&!V.tpl&&!V.grp&&!V.modal)?"block":"none";
   if(V.search&&!V.gsq){const g=$("#gq");if(g&&typeof g.focus==="function")g.focus()}
   syncNav();
 }
@@ -272,7 +276,8 @@ function commitImport(r){
 }
 function doImport(m){
   const r=buildImport(m);if(r.err){toast(r.err);return}
-  if(!commitImport(r))return;
+  aud("Importado",r.dt.name,gnm(r.dt.gid),r.out.length+" fila(s)"+(r.dup?" · "+r.dup+" repetidas omitidas":""));
+  if(!commitImport(r)){S.audit.pop();return}
   V.tab="inv";V.grp=r.dt.gid||"none";V.tpl=r.dt.id;V.modal=null;
   toast("Importadas "+r.out.length+" fila(s)"+(r.dup?" · "+r.dup+" ya existían":""));
 }
@@ -284,7 +289,8 @@ function importMany(m){
     const dest=m.merge!==false?S.tpls.find(x=>(x.gid||"")===(m.gid||"")&&nm(x.name)===nm(U(sh.name))):null;
     const r=buildImport({sheets:[sh],si:0,hdr:true,dest:dest?dest.id:"new",gid:m.gid||"",name:sh.name,dedupe:m.dedupe!==false});
     if(r.err){bad.push(sh.name);continue}
-    if(!commitImport(r)){toast("No hay espacio para guardar todo");return}
+    aud("Importado",sh.name,gnm(m.gid),r.out.length+" fila(s)"+(r.dup?" · "+r.dup+" repetidas omitidas":""));
+    if(!commitImport(r)){S.audit.pop();toast("No hay espacio para guardar todo");return}
     if(r.tt)na++;else nl++;nr+=r.out.length;nd+=r.dup;
   }
   if(!nl&&!na){toast("No había nada nuevo que importar");return}
@@ -311,11 +317,12 @@ function applyPick(m){
     S.recs[mine.id]=S.recs[mine.id]||[];
     const kf=mine.fields.some(f=>f.t!=="qty"&&Object.values(fmap).includes(f))?mine.fields.filter(f=>f.t!=="qty"):mine.fields,
       keyOf=r=>kf.map(f=>nm(r[f.id])).join("|"),seen=new Set(S.recs[mine.id].map(keyOf)),ids=new Set(S.recs[mine.id].map(r=>r._id));
-    src.forEach(r=>{const n={_id:ids.has(r._id)?uid():r._id};t.fields.forEach(f=>{n[fmap[f.id].id]=r[f.id]});if(r._min!=null)n._min=r._min;
+    src.forEach(r=>{const n={_id:ids.has(r._id)?uid():r._id};t.fields.forEach(f=>{n[fmap[f.id].id]=r[f.id]});if(r._min!=null)n._min=r._min;if(r._tp)n._tp=r._tp;
       const k=keyOf(n);if(ids.has(r._id)||seen.has(k)){st.dup++;return}seen.add(k);S.recs[mine.id].push(n);st.r++});
   });
   if(m.sx.moves)(o.moves||[]).forEach(x=>{if(!S.moves.some(y=>y.id===x.id))S.moves.push(x)});
   if(m.sx.presets)(o.presets||[]).forEach(p=>{if(!S.presets.some(x=>x.id===p.id||nm(x.name)===nm(p.name)))S.presets.push(p)});
+  aud("Respaldo","Traído de otro respaldo","",st.l+" lista(s) nueva(s), "+st.r+" registro(s)");
   if(!save()){S=JSON.parse(snap);toast("No hay espacio para agregar todo eso. No se cambió nada");return false}
   V.modal=null;toast("Agregado: "+st.l+" lista(s) nueva(s), "+st.r+" registro(s)"+(st.dup?" · "+st.dup+" ya existían":""));return true;
 }
@@ -326,18 +333,44 @@ const U=x=>S.upInv?String(x??"").toUpperCase():String(x??"");
 const itemDesc=(t,r)=>t.fields.filter(f=>f.t!=="qty").map(f=>r[f.id]).filter(Boolean).join(" · ");
 function sugg(fn){const k=nm(fn),set=new Set();S.tpls.forEach(t=>t.fields.forEach(f=>{if(f.t==="text"&&nm(f.n)===k)(S.recs[t.id]||[]).forEach(r=>{const v=String(r[f.id]||"").trim();if(v)set.add(v)})}));return[...set].sort((a,b)=>a.localeCompare(b,"es"))}
 function lows(){const o=[];S.tpls.forEach(t=>{const q=t.fields.find(f=>f.t==="qty");if(!q)return;(S.recs[t.id]||[]).forEach(r=>{const m=parseFloat(r._min),n=parseFloat(r[q.id])||0;if(!isNaN(m)&&n<=m)o.push({t,r,n})})});return o}
+const AUD_MAX=2000,AUD_ICO={"Creado":"➕","Editado":"✏️","Borrado":"🗑","Cantidad":"🔢","Movido":"➡️","Préstamo":"🤝","Devolución":"↩","Dañado":"🛠","Reparado":"✔","Importado":"⬆","Lista":"📄","Grupo":"📁","Respaldo":"💾","Alerta":"🔔","Tipo":"🏷","Deshacer":"↩"};
+function aud(kind,what,g,d){try{if(!Array.isArray(S.audit))S.audit=[];S.audit.push({id:uid(),ts:Date.now(),kind,what:String(what||""),g:String(g||""),d:String(d||"")});if(S.audit.length>AUD_MAX)S.audit=S.audit.slice(-AUD_MAX)}catch(e){}}
+const recLabel=(t,r)=>t.name+" › "+recTitle(t,r);
+function pushH(r,k,t){r._h=r._h||[];r._h.push({d:new Date().toLocaleDateString("es-VE"),k,t});if(r._h.length>40)r._h=r._h.slice(-40)}
+const audFmt=ts=>new Date(ts).toLocaleString("es-VE",{dateStyle:"short",timeStyle:"short"});
+const audRows=()=>{const q=fold(V.auq||"");return (S.audit||[]).slice().reverse().filter(x=>(!V.auk||x.kind===V.auk)&&(!V.aug||x.g===V.aug)&&(!q||fold(x.kind+" "+x.what+" "+x.g+" "+x.d).includes(q)))};
+function audList(){const L=audRows(),M=150;return `<div class="mu" style="margin:8px 0">${L.length} registro(s)</div>`+(L.length?L.slice(0,M).map(x=>`<div class="card" style="padding:12px"><b>${AUD_ICO[x.kind]||"•"} ${h(x.kind)}</b><div style="overflow-wrap:anywhere">${h(x.what)}</div><div class="mu">${h(audFmt(x.ts))}${x.g?" · "+h(x.g):""}${x.d?" · "+h(x.d):""}</div></div>`).join("")+(L.length>M?`<div class="mu">Mostrando ${M} de ${L.length}. Usa los filtros o baja el Excel para verlos todos.</div>`:""):`<div class="card mu">Todavía no hay nada registrado${V.auk||V.aug||V.auq?" con esos filtros":""}. La auditoría guarda lo que hagas desde ahora.</div>`)}
+function audBody(){const A=S.audit||[],kinds=[...new Set(A.map(x=>x.kind))].sort(),gs=[...new Set(A.map(x=>x.g).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+  return `<div class="row" style="flex-wrap:nowrap;align-items:flex-end"><div class="sp"><label>Acción</label><select data-a="auk"><option value="">Todas</option>${kinds.map(k=>`<option ${V.auk===k?"selected":""}>${h(k)}</option>`).join("")}</select></div><div class="sp"><label>Grupo</label><select data-a="aug"><option value="">Todos</option>${gs.map(g=>`<option ${V.aug===g?"selected":""}>${h(g)}</option>`).join("")}</select></div></div><input id="auq" placeholder="🔍 Buscar en la auditoría" value="${h(V.auq||"")}" autocomplete="off" style="margin:10px 0"><div class="row" style="margin-bottom:6px"><button class="s" data-a="audxl">⬇ Excel</button><button class="s d" data-a="auddel">Borrar auditoría</button></div><div id="aul">${audList()}</div>`}
+async function xlAudit(){
+  if(!window.ExcelJS){toast("El Excel necesita internet la primera vez (para cargar la librería)");return}
+  const L=audRows().slice().reverse(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("AUDITORÍA",{views:[{state:"frozen",ySplit:1}]});
+  ws.addRow(["FECHA","ACCIÓN","QUÉ","GRUPO","DETALLE"]);L.forEach(x=>ws.addRow([audFmt(x.ts),x.kind,x.what,x.g,x.d]));
+  [18,14,52,18,52].forEach((w,i)=>{ws.getColumn(i+1).width=w});
+  ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F4E79"}}});
+  ws.autoFilter={from:{row:1,column:1},to:{row:1,column:5}};
+  try{dl("auditoria-"+ymd()+".xlsx",new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}catch(e){toast("No se pudo crear el Excel")}
+}
+function typeStats(){const mp=new Map();S.tpls.forEach(t=>{if(!hasQty(t))return;(S.recs[t.id]||[]).forEach(r=>{const k=nm(r._tp);if(!k)return;let e=mp.get(k);if(!e){e={k,n:String(r._tp).trim(),total:0,recs:[],byG:{}};mp.set(k,e)}const q=qtyOf(t,r);e.total+=q;e.recs.push({t,r,q});const g=gnm(t.gid);e.byG[g]=(e.byG[g]||0)+q})});return[...mp.values()].sort((a,b)=>a.n.localeCompare(b.n,"es",{numeric:true}))}
+function vTypes(){const ts=typeStats();
+  return `<div class="row"><button class="s" data-a="back">‹ Volver</button></div><h1>Tipos equivalentes</h1><div class="mu" style="margin-bottom:12px">Agrupan registros que son «lo mismo» aunque se llamen distinto (por ejemplo, un toner 105A y un HQ 105 2K → tipo 105). Se asigna en el registro (campo «Tipo equivalente») o a varios a la vez desde la lista, con «🏷 Tipo a estos».</div>`+(ts.length?`<div class="cols">${ts.map(x=>`<div class="card"><b>🏷 ${h(x.n)}</b><div style="font-size:24px;font-weight:700;margin:4px 0">${x.total} en total</div><div class="mu">${Object.keys(x.byG).sort((a,b)=>a.localeCompare(b,"es")).map(g=>h(g)+": "+x.byG[g]).join(" · ")}</div><div class="mu" style="margin:6px 0">${x.recs.map(y=>h(recTitle(y.t,y.r))+" ("+y.q+")").join(", ")}</div><button class="s" data-a="atnew" data-k="${h(x.n)}">🔔 Alerta de este tipo</button></div>`).join("")}</div>`:`<div class="card mu">Todavía no hay tipos. En una lista con cantidad, busca los registros y toca «🏷 Tipo a estos», o edita un registro y escribe su «Tipo equivalente».</div>`);
+}
 const hasQty=t=>t.fields.some(f=>f.t==="qty");
 const qtyOf=(t,r)=>{const q=t.fields.find(f=>f.t==="qty");return q?(parseFloat(r[q.id])||0):0};
-function alertTotal(a){let n=0,ok=0;(a.items||[]).forEach(x=>{const t=S.tpls.find(y=>y.id===x.t);if(!t||!hasQty(t))return;const r=(S.recs[t.id]||[]).find(y=>y._id===x.r);if(r){n+=qtyOf(t,r);ok++}});return{n,ok}}
+function alertRecs(a){const out=[],seen=new Set(),types=new Set((a.types||[]).map(nm));
+  (a.items||[]).forEach(x=>{const t=S.tpls.find(y=>y.id===x.t);if(!t||!hasQty(t))return;const r=(S.recs[t.id]||[]).find(y=>y._id===x.r);if(r&&!seen.has(x.t+"|"+x.r)){seen.add(x.t+"|"+x.r);out.push({t,r})}});
+  if(types.size)S.tpls.forEach(t=>{if(!hasQty(t))return;(S.recs[t.id]||[]).forEach(r=>{const k=t.id+"|"+r._id;if(types.has(nm(r._tp))&&!seen.has(k)){seen.add(k);out.push({t,r})}})});
+  return out}
+function alertTotal(a){let n=0;const L=alertRecs(a);L.forEach(x=>{n+=qtyOf(x.t,x.r)});return{n,ok:L.length}}
 const alertsLow=()=>(S.alerts||[]).map(a=>({a,...alertTotal(a)})).filter(x=>x.ok>0&&x.n<=parseFloat(x.a.min));
-function alCands(m){const q=fold(m.q||""),out=[];S.tpls.forEach(t=>{if(!hasQty(t))return;(S.recs[t.id]||[]).forEach(r=>{const label=gnm(t.gid)+" "+t.name+" "+recTitle(t,r)+" "+recSub(t,r);if(!q||fold(label).includes(q))out.push({t,r,k:t.id+"|"+r._id})})});return out}
+function alCands(m){const q=fold(m.q||""),out=[];S.tpls.forEach(t=>{if(!hasQty(t))return;(S.recs[t.id]||[]).forEach(r=>{const label=gnm(t.gid)+" "+t.name+" "+recTitle(t,r)+" "+recSub(t,r)+" "+(r._tp||"");if(!q||fold(label).includes(q))out.push({t,r,k:t.id+"|"+r._id})})});return out}
 function alHTML(m){const L=alCands(m),M=150;if(!L.length)return `<div class="card mu">No hay registros con cantidad${m.q?" que coincidan":""}.</div>`;
   return L.slice(0,M).map(x=>`<div class="card row" data-a="atog" data-k="${x.k}" style="cursor:pointer;padding:10px;margin-bottom:6px;flex-wrap:nowrap"><span style="font-size:22px">${m.sel[x.k]?"☑":"☐"}</span><div class="sp" style="min-width:0"><b>${h(recTitle(x.t,x.r))}</b><div class="mu" style="overflow-wrap:anywhere">${h(gnm(x.t.gid))} › ${h(x.t.name)}${recSub(x.t,x.r)?" · "+h(recSub(x.t,x.r)):""}</div></div><b>${qtyOf(x.t,x.r)}</b></div>`).join("")+(L.length>M?`<div class="mu">Mostrando ${M} de ${L.length}. Afina la búsqueda.</div>`:"")}
-function alSum(m){let n=0,c=0;Object.keys(m.sel).filter(k=>m.sel[k]).forEach(k=>{const p=k.split("|"),t=S.tpls.find(y=>y.id===p[0]),r=t&&(S.recs[p[0]]||[]).find(y=>y._id===p[1]);if(r){n+=qtyOf(t,r);c++}});return{n,c}}
+function alSum(m){const items=Object.keys(m.sel).filter(k=>m.sel[k]).map(k=>{const p=k.split("|");return{t:p[0],r:p[1]}}),x=alertTotal({items,types:m.types||[]});return{n:x.n,c:x.ok}}
 const alText=m=>{const x=alSum(m);return "Seleccionados: "+x.c+" · total actual: "+x.n};
 const stText=r=>{const s=r._st;if(!s)return "";return (s.k==="loan"?"PRESTADO A "+gnm(s.to):"DAÑADO")+(s.date?" (desde "+s.date+")":"")+(s.note?" · "+s.note:"")};
 function eqAll(){const L=[];S.tpls.forEach(t=>{if(hasQty(t))return;(S.recs[t.id]||[]).forEach(r=>{if(r._st)L.push({t,r})})});return L}
-function logSt(kind,t,r,fromG,toG,fromL,toL){S.moves.push({id:uid(),date:new Date().toLocaleString("es-VE",{dateStyle:"short",timeStyle:"short"}),from:fromG+(fromL?" · "+fromL:""),to:toG+(toL?" · "+toL:""),fromG,toG,list:t.name,item:itemDesc(t,r),qty:"",kind})}
+function logSt(kind,t,r,fromG,toG,fromL,toL){S.moves.push({id:uid(),date:new Date().toLocaleString("es-VE",{dateStyle:"short",timeStyle:"short"}),from:fromG+(fromL?" · "+fromL:""),to:toG+(toL?" · "+toL:""),fromG,toG,list:t.name,item:itemDesc(t,r),qty:"",kind});aud(kind,t.name+" › "+itemDesc(t,r),fromG,"→ "+toG);if(!hasQty(t))pushH(r,kind,fromG+" → "+toG)}
 const todayS=()=>new Date().toLocaleDateString("es-VE");
 function vEq(){
   const E=eqAll(),f=V.egrp||"",gOpts=[["","Todos los grupos"],...ordA(S.groups).map(g=>[g.id,g.name]),["none","Sin grupo"]];
@@ -358,26 +391,31 @@ const ordA=a=>S.ord==="az"?a.slice().sort((x,y)=>x.name.localeCompare(y.name,"es
 const ordSel=()=>`<div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><span class="mu">Ordenar</span><select class="sp" data-a="ord"><option value="orig" ${S.ord==="orig"?"selected":""}>Como los creé</option><option value="az" ${S.ord==="az"?"selected":""}>A → Z</option><option value="za" ${S.ord==="za"?"selected":""}>Z → A</option></select></div>`;
 const gl=g=>ordA(S.tpls.filter(t=>g==="none"?!t.gid:t.gid===g));
 const gname=t=>{const g=S.groups.find(x=>x.id===t.gid);return g?g.name+" - ":""};
-const aoaOf=t=>{const rs=S.recs[t.id]||[],st=rs.some(r=>r._st);return[[...t.fields.map(f=>U(f.n)),...(st?["ESTADO"]:[])],...rs.map(r=>[...t.fields.map(f=>U(r[f.id]??"")),...(st?[U(stText(r))]:[])])]};
+const aoaOf=t=>{const rs=S.recs[t.id]||[],st=rs.some(r=>r._st),tp=hasQty(t)&&rs.some(r=>r._tp);return[[...t.fields.map(f=>U(f.n)),...(tp?["TIPO"]:[]),...(st?["ESTADO"]:[])],...rs.map(r=>[...t.fields.map(f=>U(r[f.id]??"")),...(tp?[U(r._tp||"")]:[]),...(st?[U(stText(r))]:[])])]};
 const PAL=["#3B82F6","#22C55E","#F97316","#EF4444","#A855F7","#EAB308","#EC4899","#94A3B8"];
 const gc=g=>(g&&g.color)||"#94A3B8";
 function gcard(a,id,name,sub,col){return `<div class="card row" data-a="${a}" data-id="${id}" style="cursor:pointer;border-left:6px solid ${col||"var(--bd)"}"><div class="sp"><b>${h(name)}</b><div class="mu">${sub}</div></div><span>›</span></div>`}
 const firstUse=()=>`<div class="card"><b>👋 Vamos a empezar</b><div class="mu" style="margin:6px 0 12px">Así se arma tu inventario en tres pasos:</div><ol style="margin:0 0 14px;padding-left:20px;line-height:1.7"><li><b>Crea un grupo</b> (por ejemplo, una sede: CDA).</li><li><b>Crea una lista</b> dentro del grupo: computadoras, teléfonos, toners… Puedes partir de una plantilla.</li><li><b>Agrega registros</b> a la lista. ¿Ya los tienes en un Excel? Impórtalos.</li></ol><div class="row"><button class="p sp" data-a="newgrp">📁 Crear mi primer grupo</button><button class="sp" data-a="ximp">⬆ Importar Excel</button></div></div>`;
 function vInv(){
+  if(V.types)return vTypes();
   if(V.search)return vSearch();
   if(V.moves)return vMoves();
   if(V.tpl)return vList();
   if(V.grp)return vGrp();
   const un=gl("none");
-  return `<h1 style="margin:4px 0 12px">Inventarios</h1><div class="row" style="margin-bottom:12px"><button class="sp" data-a="gsearch">🔍 Buscar</button><button class="sp" data-a="moves">📦 Movimientos</button></div>`+(S.groups.length||S.tpls.length?ordSel():"")+(S.groups.length||un.length?`<div class="cols">`+ordA(S.groups).map(g=>gcard("opengrp",g.id,g.name,gl(g.id).length+" listas",gc(g))).join("")+(un.length?gcard("opengrp","none","Sin grupo",un.length+" listas","#94A3B8"):"")+`</div>`:firstUse());
+  return `<h1 style="margin:4px 0 12px">Inventarios</h1><div class="row" style="margin-bottom:12px"><button class="sp" data-a="gsearch">🔍 Buscar</button><button class="sp" data-a="moves">📦 Movimientos</button><button class="sp" data-a="tipos">🏷 Tipos</button></div>`+(S.groups.length||S.tpls.length?ordSel():"")+(S.groups.length||un.length?`<div class="cols">`+ordA(S.groups).map(g=>gcard("opengrp",g.id,g.name,gl(g.id).length+" listas",gc(g))).join("")+(un.length?gcard("opengrp","none","Sin grupo",un.length+" listas","#94A3B8"):"")+`</div>`:firstUse());
 }
 const gnm=id=>id?(S.groups.find(g=>g.id===id)||{name:"Sin grupo"}).name:"Sin grupo";
 const mvG=(x,w)=>x[w+"G"]||String(x[w]||"").split(" · ")[0];
-function vMoves(){
+function vMovList(){
   const gs=w=>[...new Set(S.moves.map(x=>mvG(x,w)))].sort((a,b)=>a.localeCompare(b,"es")),
   L=S.moves.filter(x=>(!V.mfo||mvG(x,"from")===V.mfo)&&(!V.mfd||mvG(x,"to")===V.mfd)).slice().reverse(),
   op=(w,cur)=>gs(w).map(g=>`<option ${cur===g?"selected":""}>${h(g)}</option>`).join("");
   return `<div class="row"><button class="s" data-a="back">‹ Volver</button></div><h1>Movimientos entre grupos</h1><div class="row" style="flex-wrap:nowrap;align-items:flex-end"><div class="sp"><label>Origen</label><select data-a="mfo"><option value="">Todos</option>${op("from",V.mfo)}</select></div><div class="sp"><label>Destino</label><select data-a="mfd"><option value="">Todos</option>${op("to",V.mfd)}</select></div></div><div class="mu" style="margin:10px 0">${L.length} movimiento(s)</div>`+(L.length?L.map(x=>`<div class="card"><b>${x.kind?`<span class="mu">${({"Préstamo":"🤝","Devolución":"↩","Dañado":"🛠","Reparado":"✔"})[x.kind]||""} ${h(x.kind)} · </span>`:""}${x.qty!==""&&x.qty!=null?h(x.qty)+" × ":""}${h(x.list)}</b>${x.item?`<div>${h(x.item)}</div>`:""}<div class="mu">${h(x.from)} → ${h(x.to)} · ${h(x.date)}</div></div>`).join(""):`<div class="card mu">No hay movimientos con ese filtro.</div>`);
+}
+function vMoves(){
+  const body=V.mtab==="aud"?audBody():vMovList().replace('<div class="row"><button class="s" data-a="back">‹ Volver</button></div><h1>Movimientos entre grupos</h1>',"");
+  return `<div class="row"><button class="s" data-a="back">‹ Volver</button></div><h1>Movimientos y auditoría</h1><div style="margin:4px 0 8px"><span class="chip ${V.mtab!=="aud"?"on":""}" data-a="mtab" data-k="mov" style="${V.mtab!=="aud"?"border-color:var(--ac);color:var(--ac);font-weight:700":""}">📦 Movimientos</span><span class="chip" data-a="mtab" data-k="aud" style="${V.mtab==="aud"?"border-color:var(--ac);color:var(--ac);font-weight:700":""}">🧾 Auditoría (${(S.audit||[]).length})</span></div>`+body;
 }
 function vGrp(){
   const none=V.grp==="none",g=S.groups.find(x=>x.id===V.grp);
@@ -400,11 +438,11 @@ const recSub=(t,r)=>{const tf=t.fields.find(x=>hasV(t,r,x)),L=t.fields.filter(x=
 function recsHTML(t){
   const qf=t.fields.find(f=>f.t==="qty"),q=fold(V.lq||""),tot=(S.recs[t.id]||[]).length;
   let rows=sortRows(t,S.recs[t.id]||[]);
-  if(q)rows=rows.filter(r=>t.fields.some(f=>fold(r[f.id]).includes(q)));
+  if(q)rows=rows.filter(r=>t.fields.some(f=>fold(r[f.id]).includes(q))||fold(r._tp).includes(q));
   if(!rows.length)return `<div class="card mu">${tot?"Ningún registro coincide con la búsqueda.":"Sin registros todavía."}</div>`;
-  return (q?`<div class="row" style="margin-bottom:8px"><span class="mu sp">${rows.length} de ${tot} registros</span>${qf?`<button class="s" data-a="anew">🔔 Alerta con estos</button>`:""}</div>`:"")+`<div class="cols">`+rows.map(r=>{
+  return (q?`<div class="row" style="margin-bottom:8px"><span class="mu sp">${rows.length} de ${tot} registros</span>${qf?`<button class="s" data-a="tipoask">🏷 Tipo a estos</button><button class="s" data-a="anew">🔔 Alerta con estos</button>`:""}</div>`:"")+`<div class="cols">`+rows.map(r=>{
     const n=qf?parseFloat(r[qf.id])||0:0,mn=parseFloat(r._min),low=qf&&!isNaN(mn)&&n<=mn,sub=recSub(t,r);
-    return `<div class="card" data-a="rd" data-id="${r._id}" style="cursor:pointer;${low?"border-color:var(--dg);":""}"><div class="row" style="flex-wrap:nowrap;align-items:center"><div class="sp" style="min-width:0"><b>${h(recTitle(t,r))}</b>${r._st?` <span class="chip" style="margin:0;padding:3px 9px;font-size:12px;${r._st.k==="loan"?"border-color:var(--ac);color:var(--ac)":"border-color:var(--dg);color:var(--dg)"}">${r._st.k==="loan"?"🤝 Prestado a "+h(gnm(r._st.to)):"🛠 Dañado"}</span>`:""}${sub?`<div class="mu" style="overflow-wrap:anywhere">${h(sub)}</div>`:""}${low?`<div style="color:var(--dg);font-weight:600;font-size:13px">⚠ Quedan pocos</div>`:""}</div>${qf?`<span class="row" style="flex-wrap:nowrap;gap:6px"><button class="s" data-a="qminus" data-id="${r._id}">−</button><b data-a="qset" data-id="${r._id}" style="min-width:44px;text-align:center;font-size:22px;cursor:pointer">${h(r[qf.id]||0)}</b>${pd(r)?`<span style="color:var(--ac);font-weight:700">→ ${n+pd(r)}</span>`:""}<button class="s" data-a="qplus" data-id="${r._id}">+</button></span>`:`<span class="mu" style="font-size:22px">⋯</span>`}</div>${pd(r)?`<div class="row" style="margin-top:8px"><button class="p sp" data-a="qok" data-id="${r._id}">✔ Confirmar ${pd(r)<0?"quitar "+(-pd(r)):"agregar "+pd(r)}</button><button data-a="qno" data-id="${r._id}">Cancelar</button></div>`:""}</div>`}).join("")+`</div>`;
+    return `<div class="card" data-a="rd" data-id="${r._id}" style="cursor:pointer;${low?"border-color:var(--dg);":""}"><div class="row" style="flex-wrap:nowrap;align-items:center"><div class="sp" style="min-width:0"><b>${h(recTitle(t,r))}</b>${r._st?` <span class="chip" style="margin:0;padding:3px 9px;font-size:12px;${r._st.k==="loan"?"border-color:var(--ac);color:var(--ac)":"border-color:var(--dg);color:var(--dg)"}">${r._st.k==="loan"?"🤝 Prestado a "+h(gnm(r._st.to)):"🛠 Dañado"}</span>`:""}${r._tp?` <span class="mu" style="font-size:12px">🏷 ${h(r._tp)}</span>`:""}${sub?`<div class="mu" style="overflow-wrap:anywhere">${h(sub)}</div>`:""}${low?`<div style="color:var(--dg);font-weight:600;font-size:13px">⚠ Quedan pocos</div>`:""}</div>${qf?`<span class="row" style="flex-wrap:nowrap;gap:6px"><button class="s" data-a="qminus" data-id="${r._id}">−</button><b data-a="qset" data-id="${r._id}" style="min-width:44px;text-align:center;font-size:22px;cursor:pointer">${h(r[qf.id]||0)}</b>${pd(r)?`<span style="color:var(--ac);font-weight:700">→ ${n+pd(r)}</span>`:""}<button class="s" data-a="qplus" data-id="${r._id}">+</button></span>`:`<span class="mu" style="font-size:22px">⋯</span>`}</div>${pd(r)?`<div class="row" style="margin-top:8px"><button class="p sp" data-a="qok" data-id="${r._id}">✔ Confirmar ${pd(r)<0?"quitar "+(-pd(r)):"agregar "+pd(r)}</button><button data-a="qno" data-id="${r._id}">Cancelar</button></div>`:""}</div>`}).join("")+`</div>`;
 }
 function vList(){
   const t=S.tpls.find(x=>x.id===V.tpl);
@@ -416,7 +454,7 @@ function vList(){
   <div id="rl">${recsHTML(t)}</div>
   <div class="row" style="margin-top:14px"><button class="s d" data-a="deltpl">Borrar esta lista</button></div>`;
 }
-function gHits(q){q=fold(q).trim();const L=[],R=[];if(!q)return{L,R};S.tpls.forEach(t=>{if(fold(t.name).includes(q)||fold(gnm(t.gid)).includes(q))L.push(t);(S.recs[t.id]||[]).forEach(r=>{if(t.fields.some(f=>fold(r[f.id]).includes(q)))R.push({t,r})})});return{L,R}}
+function gHits(q){q=fold(q).trim();const L=[],R=[];if(!q)return{L,R};S.tpls.forEach(t=>{if(fold(t.name).includes(q)||fold(gnm(t.gid)).includes(q))L.push(t);(S.recs[t.id]||[]).forEach(r=>{if(t.fields.some(f=>fold(r[f.id]).includes(q))||fold(r._tp).includes(q))R.push({t,r})})});return{L,R}}
 function gResults(){
   const q=(V.gsq||"").trim();if(!q)return `<div class="mu">Escribe para buscar en todos los grupos y listas.</div>`;
   const {L,R}=gHits(q);if(!L.length&&!R.length)return `<div class="card mu">No encontré nada con «${h(q)}».</div>`;
@@ -442,7 +480,7 @@ function vCfg(){
   <div class="row" style="margin-top:8px"><button data-a="impTxt">Importar código</button></div>
   <label>o escoge el archivo .json</label><input type="file" accept=".json,application/json" data-a="impfile"></div>`,
   ayuda=`<button class="p" data-a="guide" style="width:100%;margin-bottom:12px">📖 Cómo funciona (guía de uso)</button><div class="row" style="margin:0 0 8px"><button class="s" data-a="upd">🔄 Buscar actualización</button><span class="mu sp">Recarga la app desde internet. No toca tus datos.</span></div>${LOG.map(l=>`<div class="kv"><span class="mu">${l[0]}</span><span>${h(l[1])}</span></div>`).join("")}`;
-  const als=(S.alerts||[]).length?(S.alerts||[]).map(a=>{const x=alertTotal(a),low=x.ok>0&&x.n<=parseFloat(a.min);return `<div class="card row" style="padding:12px;${low?"border-color:var(--dg)":""}"><div class="sp"><b>${h(a.name)}</b><div class="mu">${x.ok} registro(s) · total ${x.n} · avisa al llegar a ${h(a.min)}${low?` <span style="color:var(--dg);font-weight:700">⚠ en alerta</span>`:""}</div></div><button class="s" data-a="aedit" data-id="${a.id}">Editar</button></div>`}).join(""):`<div class="mu">Todavía no tienes alertas combinadas.</div>`,
+  const als=(S.alerts||[]).length?(S.alerts||[]).map(a=>{const x=alertTotal(a),low=x.ok>0&&x.n<=parseFloat(a.min);return `<div class="card row" style="padding:12px;${low?"border-color:var(--dg)":""}"><div class="sp"><b>${h(a.name)}</b><div class="mu">${x.ok} registro(s) · total ${x.n} · avisa al llegar a ${h(a.min)}${(a.types||[]).length?" · tipos: "+h(a.types.join(", ")):""}${low?` <span style="color:var(--dg);font-weight:700">⚠ en alerta</span>`:""}</div></div><button class="s" data-a="aedit" data-id="${a.id}">Editar</button></div>`}).join(""):`<div class="mu">Todavía no tienes alertas combinadas.</div>`,
   alb=als+`<div style="margin-top:8px"><button class="s" data-a="anew">+ Nueva alerta</button></div>`;
   return `<h1>Ajustes</h1><div class="card"><div class="row"><div class="sp"><b>💾 Respaldo</b><div class="mu">Último respaldo: ${S.lastBackup||"nunca"}. La app te lo recuerda los viernes.</div></div><button class="p" data-a="expall">⬇ Descargar</button></div></div>${legacy}`
    +sec("apar","🎨 Apariencia y opciones","Tema, mayúsculas, confirmaciones",apar)
@@ -468,7 +506,8 @@ function vModal(){
     return `<div class="modal"><div class="sheet"><h2>Importar Excel o CSV</h2>${m.sheets.length>1?`<button class="s" data-a="ishb" style="margin-bottom:8px">‹ Volver a las hojas</button>`:""}<div class="mu">${h(m.fname)}</div>${m.sheets.length>1?`<label>Hoja</label><select data-m="si">${m.sheets.map((x,i)=>`<option value="${i}" ${(+m.si||0)===i?"selected":""}>${h(x.name)}</option>`).join("")}</select>`:""}<div style="margin-top:10px"><span class="chip" data-a="ihdr" style="${m.hdr?on:""}">Primera fila = títulos: ${m.hdr?"Sí":"No"}</span><span class="chip" data-a="idup" style="${m.dedupe!==false?on:""}">Evitar duplicados: ${m.dedupe!==false?"Sí":"No"}</span></div><label>¿A dónde van?</label><select data-m="dest"><option value="new" ${m.dest==="new"?"selected":""}>➕ Una lista nueva</option>${ordA(S.tpls).map(t=>`<option value="${t.id}" ${m.dest===t.id?"selected":""}>${h(gnm(t.gid))} › ${h(t.name)}</option>`).join("")}</select>${P.tt?"":`<label>Nombre de la lista</label><input data-m="name" value="${h(m.name)}"><label>Grupo</label><select data-m="gid">${gopts.map(g=>`<option value="${g[0]}" ${(m.gid||"")===g[0]?"selected":""}>${h(g[1])}</option>`).join("")}</select>`}<div class="card" style="margin-top:12px"><b>Columnas del archivo</b>${P.cols.map(c=>`<label>${h(c.title)} <span class="mu">· ej: ${h(c.sample||"vacío")}</span></label><select data-m="${P.tt?"cm_":"ct_"}${c.i}">${colOpts(c)}</select>`).join("")}</div><div class="mu" style="margin-top:10px">${P.data.length} fila(s) en el archivo${P.data.length>5000?" (se importan las primeras 5000)":""}.</div><div class="row" style="margin-top:14px"><button class="p sp" data-a="idoimp">Importar</button><button class="sp" data-a="closem">Cancelar</button></div></div></div>`}
   if(m.k==="pick"){const o=m.o,on=id=>m.sl[id]!==false,gs=[...(o.groups||[]).map(g=>[g.id,g.name,g.color||"#94A3B8"]),["","Sin grupo","#94A3B8"]],nrec=t=>((o.recs||{})[t.id]||[]).length,nph=(o.reps||[]).reduce((a,r)=>a+((r.photos||(r.photo?[r.photo]:[])).length),0),chip="border-color:var(--ac);color:var(--ac);font-weight:700";
     return `<div class="modal"><div class="sheet"><h2>Elegir qué agregar</h2><div class="mu">Respaldo de la app v${h(o.ver||"?")}${o.saved?" · "+h(new Date(o.saved).toLocaleDateString("es-VE")):""}. Lo que marques se agrega a tu teléfono; no se borra nada de lo tuyo.</div><div class="row" style="margin-top:10px"><button class="s" data-a="pall">Marcar todo</button><button class="s" data-a="pnone">Quitar todo</button></div>${gs.map(g=>{const L=o.tpls.filter(t=>(t.gid||"")===g[0]);if(!L.length)return"";const all=L.every(t=>on(t.id));return `<div class="row" style="margin-top:14px"><b>${h(g[1])}</b><div class="sp"></div><button class="s" data-a="pg" data-id="${g[0]}">${all?"Quitar todas":"Todas"}</button></div>${L.map(t=>`<div class="card row" data-a="pl" data-id="${t.id}" style="cursor:pointer;border-left:6px solid ${g[2]};padding:12px"><span style="font-size:22px">${on(t.id)?"☑":"☐"}</span><div class="sp"><b>${h(t.name)}</b><div class="mu">${nrec(t)} registros</div></div></div>`).join("")}`}).join("")}<div style="margin-top:14px"><b>Otras cosas</b></div>${[["moves","Movimientos entre grupos",(o.moves||[]).length+" movimientos"],["presets","Plantillas",(o.presets||[]).length+" plantillas"]].map(x=>`<div class="card row" data-a="px" data-k="${x[0]}" style="cursor:pointer;padding:12px;margin-top:8px"><span style="font-size:22px">${m.sx[x[0]]?"☑":"☐"}</span><div class="sp"><b>${x[1]}</b><div class="mu">${x[2]}</div></div></div>`).join("")}<div style="margin-top:12px"><span class="chip" data-a="pu" style="${m.union?chip:""}">Unir con lo mío si tiene el mismo nombre: ${m.union?"Sí":"No"}</span></div><div class="mu" style="margin-top:8px">Los registros iguales a los tuyos no se duplican; en listas con cantidad, si el artículo ya existe se respeta el tuyo. Las casillas que le falten a tu lista se le agregan.</div><div class="row" style="margin-top:14px"><button class="p sp" data-a="pickok">Agregar lo marcado</button><button class="sp" data-a="closem">Cancelar</button></div></div></div>`}
-  if(m.k==="alert")return `<div class="modal"><div class="sheet"><h2>${m.id?"Editar alerta":"Nueva alerta combinada"}</h2><div class="mu">Suma la cantidad de varios registros (por ejemplo, el mismo modelo de varias marcas) y te avisa cuando el total llegue al mínimo.</div><label>Nombre</label><input data-m="name" value="${h(m.name)}" placeholder="Ej: Toner modelo 101"><label>Avisarme cuando en total queden…</label><input data-m="min" type="number" inputmode="numeric" value="${h(m.min)}" placeholder="Ej: 5"><label>Registros que cuentan</label><input id="aq" placeholder="🔍 Buscar para filtrar (ej: 101)" value="${h(m.q||"")}" autocomplete="off"><div class="row" style="margin:8px 0"><button class="s" data-a="asall">Marcar los que se ven</button><button class="s" data-a="asnone">Quitar todos</button></div><div id="al" style="max-height:38vh;overflow:auto">${alHTML(m)}</div><div id="asum" class="mu" style="margin-top:8px">${alText(m)}</div><div class="row" style="margin-top:14px"><button class="p sp" data-a="asave">Guardar alerta</button><button class="sp" data-a="closem">Cancelar</button></div>${m.id?`<div class="row" style="margin-top:8px"><button class="s d" data-a="adel">Borrar esta alerta</button></div>`:""}</div></div>`;
+  if(m.k==="tipo")return `<div class="modal"><div class="sheet"><h2>🏷 Tipo equivalente</h2><div class="mu">Se lo pongo a los ${m.ids.length} registros que estás viendo. Si escribes el mismo tipo en toners de distinta marca o presentación (105A, HQ 105 2K…), la app los cuenta juntos. Déjalo vacío para quitar el tipo.</div><label>Tipo</label><input data-m="val" list="dl_tp2" value="${h(m.val)}" placeholder="Ej: 105" autocomplete="off"><datalist id="dl_tp2">${typeStats().map(x=>`<option value="${h(x.n)}">`).join("")}</datalist><div class="row" style="margin-top:14px"><button class="p sp" data-a="tiposave">Aplicar</button><button class="sp" data-a="closem">Cancelar</button></div></div></div>`;
+  if(m.k==="alert")return `<div class="modal"><div class="sheet"><h2>${m.id?"Editar alerta":"Nueva alerta combinada"}</h2><div class="mu">Suma la cantidad de varios registros (por ejemplo, el mismo modelo de varias marcas) y te avisa cuando el total llegue al mínimo.</div><label>Nombre</label><input data-m="name" value="${h(m.name)}" placeholder="Ej: Toner modelo 101"><label>Avisarme cuando en total queden…</label><input data-m="min" type="number" inputmode="numeric" value="${h(m.min)}" placeholder="Ej: 5">${(()=>{const ts=typeStats(),on="border-color:var(--ac);color:var(--ac);font-weight:700";return ts.length?`<label>Contar por tipo (suma todos los de ese tipo, aunque agregues más después)</label><div>${ts.map(x=>`<span class="chip" data-a="atp" data-k="${h(x.n)}" style="${(m.types||[]).some(y=>nm(y)===x.k)?on:""}">🏷 ${h(x.n)} · ${x.total}</span>`).join("")}</div>`:`<div class="mu" style="margin-top:8px">Tip: dale un «Tipo equivalente» a tus registros para poder contarlos por tipo.</div>`})()}<label>Registros que cuentan</label><input id="aq" placeholder="🔍 Buscar para filtrar (ej: 101)" value="${h(m.q||"")}" autocomplete="off"><div class="row" style="margin:8px 0"><button class="s" data-a="asall">Marcar los que se ven</button><button class="s" data-a="asnone">Quitar todos</button></div><div id="al" style="max-height:38vh;overflow:auto">${alHTML(m)}</div><div id="asum" class="mu" style="margin-top:8px">${alText(m)}</div><div class="row" style="margin-top:14px"><button class="p sp" data-a="asave">Guardar alerta</button><button class="sp" data-a="closem">Cancelar</button></div>${m.id?`<div class="row" style="margin-top:8px"><button class="s d" data-a="adel">Borrar esta alerta</button></div>`:""}</div></div>`;
   if(m.k==="loan"){const tt=S.tpls.find(x=>x.id===m.tid),r=tt&&(S.recs[tt.id]||[]).find(x=>x._id===m.rid);if(!r)return "";const gs=ordA(S.groups).filter(g=>g.id!==tt.gid);
     return `<div class="modal"><div class="sheet"><h2>🤝 Prestar equipo</h2><div class="card"><b>${h(recTitle(tt,r))}</b><div class="mu">${h(recSub(tt,r))}</div></div>${gs.length?`<label>¿A qué grupo se presta?</label><select data-m="to"><option value="">Escoge el grupo</option>${gs.map(g=>`<option value="${g.id}" ${m.to===g.id?"selected":""}>${h(g.name)}</option>`).join("")}</select><label>Nota (opcional)</label><textarea class="nouc" data-m="note" placeholder="Ej: para la caja 3, lo devuelven el viernes" style="min-height:70px">${h(m.note)}</textarea>`:`<div class="mu">Necesitas otro grupo para poder prestar.</div>`}<div class="row" style="margin-top:14px">${gs.length?`<button class="p sp" data-a="loansave">Prestar</button>`:""}<button class="sp" data-a="closem">Cancelar</button></div></div></div>`}
   if(m.k==="dmg"){const tt=S.tpls.find(x=>x.id===m.tid),r=tt&&(S.recs[tt.id]||[]).find(x=>x._id===m.rid);if(!r)return "";
@@ -477,11 +516,11 @@ function vModal(){
     return `<div class="modal"><div class="sheet"><h2>Agregar</h2>${it.map(x=>`<button data-a="fabgo" data-k="${x[0]}" style="width:100%;margin-bottom:10px;text-align:left">${x[1]}</button>`).join("")}<button data-a="closem" style="width:100%">Cancelar</button></div></div>`}
   if(m.k==="rd"){const tt=S.tpls.find(x=>x.id===m.tid),r=tt&&(S.recs[tt.id]||[]).find(x=>x._id===m.rid);if(!r)return "";
     const q=tt.fields.find(f=>f.t==="qty"),mn=parseFloat(r._min),low=q&&!isNaN(mn)&&(parseFloat(r[q.id])||0)<=mn;
-    return `<div class="modal"><div class="sheet"><h2>${h(recTitle(tt,r))}</h2><div class="card">${tt.fields.map(f=>`<div class="kv"><span class="mu">${h(f.n)}</span><b>${h(r[f.id])}</b></div>`).join("")}${q&&r._min!=null&&r._min!==""?`<div class="kv"><span class="mu">Avisar al llegar a</span><b>${h(r._min)}</b></div>`:""}</div>${low?`<div style="color:var(--dg);font-weight:600;margin-bottom:8px">⚠ Quedan pocos</div>`:""}${!q?(r._st?`<div class="card" style="border-color:var(--ac)"><b>${r._st.k==="loan"?"🤝 Prestado a "+h(gnm(r._st.to)):"🛠 Dañado"}</b><div class="mu">${r._st.date?"Desde "+h(r._st.date):""}${r._st.note?" · "+h(r._st.note):""}</div></div><button class="p" data-a="stclear" data-t="${tt.id}" data-id="${r._id}" style="width:100%;margin-bottom:10px">${r._st.k==="loan"?"↩ Devolver":"✔ Reparado (volver al inventario)"}</button>`:`<div class="row" style="margin-bottom:10px"><button class="sp" data-a="loanopen" data-id="${r._id}">🤝 Prestar a otro grupo</button><button class="sp" data-a="dmgopen" data-id="${r._id}">🛠 Marcar dañado</button></div>`):""}<div class="row"><button class="sp" data-a="edrec" data-id="${r._id}">✏️ Editar</button><button class="sp" data-a="mv" data-id="${r._id}">➡️ Mover</button></div><label>Duplicar (cuántas copias)</label><div class="row" style="flex-wrap:nowrap"><input data-m="ncopy" type="number" inputmode="numeric" min="1" max="50" value="${h(m.ncopy||"1")}" style="max-width:110px"><button class="sp" data-a="dup" data-id="${r._id}">📋 Duplicar</button></div><div class="row" style="margin-top:14px"><button class="sp d" data-a="delrec" data-id="${r._id}">🗑 Borrar</button><button class="sp" data-a="closem">Cerrar</button></div></div></div>`}
+    return `<div class="modal"><div class="sheet"><h2>${h(recTitle(tt,r))}</h2><div class="card">${tt.fields.map(f=>`<div class="kv"><span class="mu">${h(f.n)}</span><b>${h(r[f.id])}</b></div>`).join("")}${q&&r._min!=null&&r._min!==""?`<div class="kv"><span class="mu">Avisar al llegar a</span><b>${h(r._min)}</b></div>`:""}${q&&r._tp?`<div class="kv"><span class="mu">Tipo equivalente</span><b>${h(r._tp)}</b></div>`:""}</div>${low?`<div style="color:var(--dg);font-weight:600;margin-bottom:8px">⚠ Quedan pocos</div>`:""}${!q?(()=>{const hh=r._h||[],o0=hh[0];return `<div class="card"><b>📍 Recorrido</b><div class="mu" style="margin:4px 0">${o0?"Origen: "+h(String(o0.t).split(" → ")[0]):"Sin traslados todavía."}</div>${hh.slice().reverse().slice(0,10).map(x=>`<div class="kv"><span class="mu">${h(x.d)}</span><span>${h(x.k)}: ${h(x.t)}</span></div>`).join("")}</div>`})():""}${!q?(r._st?`<div class="card" style="border-color:var(--ac)"><b>${r._st.k==="loan"?"🤝 Prestado a "+h(gnm(r._st.to)):"🛠 Dañado"}</b><div class="mu">${r._st.date?"Desde "+h(r._st.date):""}${r._st.note?" · "+h(r._st.note):""}</div></div><button class="p" data-a="stclear" data-t="${tt.id}" data-id="${r._id}" style="width:100%;margin-bottom:10px">${r._st.k==="loan"?"↩ Devolver":"✔ Reparado (volver al inventario)"}</button>`:`<div class="row" style="margin-bottom:10px"><button class="sp" data-a="loanopen" data-id="${r._id}">🤝 Prestar a otro grupo</button><button class="sp" data-a="dmgopen" data-id="${r._id}">🛠 Marcar dañado</button></div>`):""}<div class="row"><button class="sp" data-a="edrec" data-id="${r._id}">✏️ Editar</button><button class="sp" data-a="mv" data-id="${r._id}">➡️ Mover</button></div><label>Duplicar (cuántas copias)</label><div class="row" style="flex-wrap:nowrap"><input data-m="ncopy" type="number" inputmode="numeric" min="1" max="50" value="${h(m.ncopy||"1")}" style="max-width:110px"><button class="sp" data-a="dup" data-id="${r._id}">📋 Duplicar</button></div><div class="row" style="margin-top:14px"><button class="sp d" data-a="delrec" data-id="${r._id}">🗑 Borrar</button><button class="sp" data-a="closem">Cerrar</button></div></div></div>`}
   if(m.k==="qty"){const tt=S.tpls.find(x=>x.id===m.tid),r=S.recs[tt.id].find(x=>x._id===m.rid);
     return `<div class="modal"><div class="sheet"><h2>Cambiar cantidad</h2><div class="mu">${h(itemDesc(tt,r))}</div><input data-m="val" type="number" inputmode="decimal" value="${h(m.val)}" style="font-size:24px;text-align:center;margin:12px 0"><div id="qsum" class="mu" style="text-align:center;margin-bottom:10px;min-height:20px">${qsum(m)}</div><div class="row">${[-5,-1,1,5].map(n=>`<button class="sp" data-a="qadd" data-n="${n}">${n>0?"+":""}${n}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="p sp" data-a="qsave">✔ Confirmar cambio</button><button class="sp" data-a="closem">Cancelar</button></div></div></div>`}
   if(m.k==="mv"){const {tt,q,r,lopts,same,tl}=mvInfo(m),dt=tl&&tl!=="new"?S.tpls.find(x=>x.id===tl):null,srcOnly=dt?tt.fields.filter(f=>!dt.fields.some(d=>nm(d.n)===nm(f.n))):[],dstOnly=dt?dt.fields.filter(d=>!tt.fields.some(f=>nm(f.n)===nm(d.n))):[],gopts=[...ordA(S.groups).map(g=>[g.id,g.name]),["","Sin grupo"]];
-    return `<div class="modal"><div class="sheet"><h2>Mover</h2><div class="card">${tt.fields.map(f=>`<div class="kv"><span class="mu">${h(f.n)}</span><b>${h(r[f.id])}</b></div>`).join("")}</div><label>Grupo destino</label><select data-m="to">${gopts.map(g=>`<option value="${g[0]}" ${(m.to||"")===g[0]?"selected":""}>${h(g[1])}</option>`).join("")}</select><label>Lista destino</label><select data-m="tl"><option value="">Escoge la lista</option>${lopts.map(x=>`<option value="${x.id}" ${tl===x.id?"selected":""}>${h(x.name)}</option>`).join("")}${same?"":`<option value="new" ${tl==="new"?"selected":""}>➕ Crear lista «${h(tt.name)}» en ese grupo</option>`}</select>${q?`<label>¿Cuántos pasan? (disponible ${h(r[q.id]||0)})</label><input data-m="qty" type="number" inputmode="decimal" value="${h(m.qty)}">`:""}${tl==="new"?'<div class="mu" style="margin-top:10px">Se crea la lista con las mismas casillas.</div>':dt?(srcOnly.length||dstOnly.length?`<div class="card" style="margin-top:12px"><b>Casillas que no coinciden</b><div class="mu" style="margin:4px 0 4px">Escoge qué hacer con cada una (se comparan sin importar mayúsculas).</div>${srcOnly.map(f=>{const c=m["fm_"+f.id]||"add";return `<label>${h(f.n)} <span class="mu">· valor: ${h(r[f.id]||"vacío")}</span></label><select data-m="fm_${f.id}"><option value="add" ${c==="add"?"selected":""}>➕ Agregarla a la lista destino</option>${f===q?"":`<option value="skip" ${c==="skip"?"selected":""}>🚫 No llevarla (este dato no pasa)</option>`}${dstOnly.map(d=>`<option value="map:${d.id}" ${c==="map:"+d.id?"selected":""}>→ Llevarla a «${h(d.n)}»</option>`).join("")}</select>`}).join("")}${dstOnly.length?`<div class="mu" style="margin-top:10px">Solo existen en la lista destino (quedan vacías salvo que les pases un dato): ${dstOnly.map(d=>h(d.n)).join(", ")}</div>`:""}</div>`:`<div class="mu" style="margin-top:10px">✔ Todas las casillas coinciden.</div>`):""}<div class="row" style="margin-top:14px"><button class="p sp" data-a="domove">Mover</button><button class="sp" data-a="closem">Cancelar</button></div></div></div>`}
+    return `<div class="modal"><div class="sheet"><h2>Mover</h2><div class="card">${tt.fields.map(f=>`<div class="kv"><span class="mu">${h(f.n)}</span><b>${h(r[f.id])}</b></div>`).join("")}</div><label>Grupo destino</label><select data-m="to">${gopts.map(g=>`<option value="${g[0]}" ${(m.to||"")===g[0]?"selected":""}>${h(g[1])}</option>`).join("")}</select><label>Lista destino</label><select data-m="tl"><option value="">Escoge la lista</option>${lopts.map(x=>`<option value="${x.id}" ${tl===x.id?"selected":""}>${h(x.name)}</option>`).join("")}<option value="new" ${tl==="new"?"selected":""}>➕ Crear una lista nueva en ese grupo</option></select>${tl==="new"?`<label>Nombre de la lista nueva</label><input data-m="nname" list="dl_ln" autocomplete="off" value="${h(m.nname==null?tt.name:m.nname)}"><datalist id="dl_ln">${[...new Set(S.tpls.map(x=>x.name))].sort((a,b)=>a.localeCompare(b,"es")).map(x=>`<option value="${h(x)}">`).join("")}</datalist>`:""}${q?`<label>¿Cuántos pasan? (disponible ${h(r[q.id]||0)})</label><input data-m="qty" type="number" inputmode="decimal" value="${h(m.qty)}">`:""}${tl==="new"?'<div class="mu" style="margin-top:10px">Se crea la lista con las mismas casillas.</div>':dt?(srcOnly.length||dstOnly.length?`<div class="card" style="margin-top:12px"><b>Casillas que no coinciden</b><div class="mu" style="margin:4px 0 4px">Escoge qué hacer con cada una (se comparan sin importar mayúsculas).</div>${srcOnly.map(f=>{const c=m["fm_"+f.id]||"add";return `<label>${h(f.n)} <span class="mu">· valor: ${h(r[f.id]||"vacío")}</span></label><select data-m="fm_${f.id}"><option value="add" ${c==="add"?"selected":""}>➕ Agregarla a la lista destino</option>${f===q?"":`<option value="skip" ${c==="skip"?"selected":""}>🚫 No llevarla (este dato no pasa)</option>`}${dstOnly.map(d=>`<option value="map:${d.id}" ${c==="map:"+d.id?"selected":""}>→ Llevarla a «${h(d.n)}»</option>`).join("")}</select>`}).join("")}${dstOnly.length?`<div class="mu" style="margin-top:10px">Solo existen en la lista destino (quedan vacías salvo que les pases un dato): ${dstOnly.map(d=>h(d.n)).join(", ")}</div>`:""}</div>`:`<div class="mu" style="margin-top:10px">✔ Todas las casillas coinciden.</div>`):""}<div class="row" style="margin-top:14px"><button class="p sp" data-a="domove">Mover</button><button class="sp" data-a="closem">Cancelar</button></div></div></div>`}
   if(m.k==="grp")return `<div class="modal"><div class="sheet"><h2>${m.id?"Renombrar grupo":"Nuevo grupo"}</h2><label>Nombre (ej: CDA)</label><input data-m="name" value="${h(m.name)}"><label>Color del grupo</label><div>${PAL.map(c=>`<span data-a="gcol" data-c="${c}" style="display:inline-block;width:44px;height:44px;border-radius:12px;margin:0 8px 8px 0;background:${c};cursor:pointer;${m.color===c?"outline:3px solid var(--tx);outline-offset:2px":""}"></span>`).join("")}</div>${m.id||!S.groups.length?"":`<label>Copiar las listas (sin registros) de otro grupo</label><select data-m="copy"><option value="">No, empezar vacío</option>${S.groups.map(g=>`<option value="${g.id}">${h(g.name)}</option>`).join("")}</select>`}<div class="row" style="margin-top:14px"><button class="p sp" data-a="savegrp">Guardar</button><button data-a="closem">Cancelar</button></div></div></div>`;
   if(m.k==="tpl")return `<div class="modal"><div class="sheet"><h2>${m.pre?(m.preid?"Editar plantilla":"Nueva plantilla"):m.id?"Editar lista":"Nueva lista"}</h2>
   ${m.id||m.pre||!S.presets.length?"":`<div class="mu">Plantillas:</div><div style="margin:6px 0">${S.presets.map(p=>`<span class="chip" data-a="preset" data-id="${p.id}">${h(p.name)}</span>`).join("")}</div>`}
@@ -492,7 +531,7 @@ function vModal(){
   <button class="s" data-a="addfield">+ Campo</button>${prevChips(m)}
   <div class="row" style="margin-top:14px"><button class="p sp" data-a="savetpl">Guardar</button><button data-a="closem">Cancelar</button></div>${!m.id&&!m.pre?`<div class="row" style="margin-top:8px"><button class="s" data-a="topreset">Guardar estos campos como plantilla</button></div>`:""}${m.preid?`<div class="row" style="margin-top:8px"><button class="s d" data-a="delpre">Borrar esta plantilla</button></div>`:""}</div></div>`;
   const t=S.tpls.find(x=>x.id===m.tid),r=m.rid?(S.recs[t.id]||[]).find(x=>x._id===m.rid):{};
-  return `<div class="modal"><div class="sheet"><h2>${m.rid?"Editar":"Agregar"} · ${h(t.name)}</h2>${t.fields.map(f=>`<label>${h(f.n)}</label>`+(f.t==="select"?`<select data-rf="${f.id}"><option value=""></option>${(f.o||"").split(",").map(o=>o.trim()).filter(Boolean).map(o=>`<option ${r[f.id]===o?"selected":""}>${h(o)}</option>`).join("")}</select>`:`<input data-rf="${f.id}" ${f.t==="text"?`list="dl_${f.id}" autocomplete="off"`:""} type="${f.t==="number"||f.t==="qty"?"number":"text"}" inputmode="${f.t==="number"||f.t==="qty"?"decimal":"text"}" value="${h(r[f.id])}">${f.t==="text"?`<datalist id="dl_${f.id}">${sugg(f.n).map(v=>`<option value="${h(v)}">`).join("")}</datalist>`:""}`)).join("")}${t.fields.some(f=>f.t==="qty")?`<label>Avisar cuando queden (mínimo, opcional)</label><input data-rf="_min" type="number" inputmode="decimal" value="${h(r._min)}" placeholder="Ej: 5">`:""}
+  return `<div class="modal"><div class="sheet"><h2>${m.rid?"Editar":"Agregar"} · ${h(t.name)}</h2>${t.fields.map(f=>`<label>${h(f.n)}</label>`+(f.t==="select"?`<select data-rf="${f.id}"><option value=""></option>${(f.o||"").split(",").map(o=>o.trim()).filter(Boolean).map(o=>`<option ${r[f.id]===o?"selected":""}>${h(o)}</option>`).join("")}</select>`:`<input data-rf="${f.id}" ${f.t==="text"?`list="dl_${f.id}" autocomplete="off"`:""} type="${f.t==="number"||f.t==="qty"?"number":"text"}" inputmode="${f.t==="number"||f.t==="qty"?"decimal":"text"}" value="${h(r[f.id])}">${f.t==="text"?`<datalist id="dl_${f.id}">${sugg(f.n).map(v=>`<option value="${h(v)}">`).join("")}</datalist>`:""}`)).join("")}${t.fields.some(f=>f.t==="qty")?`<label>Avisar cuando queden (mínimo, opcional)</label><input data-rf="_min" type="number" inputmode="decimal" value="${h(r._min)}" placeholder="Ej: 5"><label>Tipo equivalente (opcional)</label><input data-rf="_tp" list="dl_tp" autocomplete="off" value="${h(r._tp)}" placeholder="Ej: 105 (para contar juntos modelos equivalentes)"><datalist id="dl_tp">${typeStats().map(x=>`<option value="${h(x.n)}">`).join("")}</datalist>`:""}
   <div class="row" style="margin-top:14px"><button class="p sp" data-a="saverec">Guardar</button>${m.rid?"":`<button data-a="saverec" data-more="1">Guardar y otro</button>`}<button data-a="closem">Cancelar</button></div></div></div>`;
 }
 
@@ -521,8 +560,8 @@ function restoreAll(txt){
     if(mode==="pick"){V.modal={k:"pick",o,sl:{},sx:{moves:true,presets:true},union:true};render();return}
     let msg;
     if(mode==="replace"){
-      ask("Esto reemplaza TODO lo que hay en este equipo con el respaldo. ¿Continuar?",()=>{S=Object.assign(JSON.parse(JSON.stringify(DEF)),{tpls:o.tpls,recs:o.recs||{},rtypes:o.rtypes||DEF.rtypes,reps:o.reps||[],groups:o.groups||[],presets:o.presets||S.presets,moves:o.moves||[],alerts:o.alerts||[],lastBackup:S.lastBackup,theme:S.theme,upInv:S.upInv,upRep:S.upRep,ord:S.ord,cfq:S.cfq,srch:S.srch});save();toast("Respaldo cargado")});render();return;
-    }else msg="Agregado: "+mergeAll(o);
+      ask("Esto reemplaza TODO lo que hay en este equipo con el respaldo. ¿Continuar?",()=>{S=Object.assign(JSON.parse(JSON.stringify(DEF)),{tpls:o.tpls,recs:o.recs||{},rtypes:o.rtypes||DEF.rtypes,reps:o.reps||[],groups:o.groups||[],presets:o.presets||S.presets,moves:o.moves||[],alerts:o.alerts||[],audit:o.audit||[],lastBackup:S.lastBackup,theme:S.theme,upInv:S.upInv,upRep:S.upRep,ord:S.ord,cfq:S.cfq,srch:S.srch});aud("Respaldo","Se restauró todo desde un respaldo (reemplazó lo anterior)");save();toast("Respaldo cargado")});render();return;
+    }else{msg="Agregado: "+mergeAll(o);aud("Respaldo","Combinado desde un respaldo","",msg)}
     if(save()){render();toast(msg)}}
   catch(e){toast("Ese archivo no es un respaldo válido")}
 }
@@ -530,12 +569,14 @@ document.addEventListener("input",e=>{
   const t=e.target,m=V.modal;
   if(t.id==="lq"){V.lq=t.value;const tt=S.tpls.find(x=>x.id===V.tpl),box=$("#rl");if(tt&&box)box.innerHTML=recsHTML(tt);return}
   if(t.id==="aq"&&m&&m.k==="alert"){m.q=t.value;const bx=$("#al");if(bx)bx.innerHTML=alHTML(m);return}
+  if(t.id==="auq"){V.auq=t.value;const bx=$("#aul");if(bx)bx.innerHTML=audList();return}
   if(t.id==="gq"){V.gsq=t.value;const box=$("#gr");if(box)box.innerHTML=gResults();return}
-  if(m&&(m.k==="rd"||m.k==="tpl"||m.k==="grp"||m.k==="mv"||m.k==="cf"||m.k==="qty"||m.k==="xsel"||m.k==="l2p"||m.k==="imp"||m.k==="alert"||m.k==="loan"||m.k==="dmg")){if(t.dataset.m){m[t.dataset.m]=t.value;if(m.k==="imp"&&(t.dataset.m==="si"||t.dataset.m==="dest")){Object.keys(m).filter(k=>/^c[tm]_/.test(k)).forEach(k=>delete m[k]);render()}if(m.k==="qty"){const e=$("#qsum");if(e)e.textContent=qsum(m)}if(m.k==="mv"&&(t.dataset.m==="to"||t.dataset.m==="tl")){Object.keys(m).filter(k=>k.startsWith("fm_")).forEach(k=>delete m[k]);if(t.dataset.m==="to")m.tl="";render()}}if(t.dataset.fi!==undefined){const f=m.fields[t.dataset.fi];f[t.dataset.p]=t.value;if(t.dataset.p==="t")render()}}
+  if(m&&(m.k==="rd"||m.k==="tpl"||m.k==="grp"||m.k==="mv"||m.k==="cf"||m.k==="qty"||m.k==="xsel"||m.k==="l2p"||m.k==="imp"||m.k==="alert"||m.k==="loan"||m.k==="dmg"||m.k==="tipo")){if(t.dataset.m){m[t.dataset.m]=t.value;if(m.k==="imp"&&(t.dataset.m==="si"||t.dataset.m==="dest")){Object.keys(m).filter(k=>/^c[tm]_/.test(k)).forEach(k=>delete m[k]);render()}if(m.k==="qty"){const e=$("#qsum");if(e)e.textContent=qsum(m)}if(m.k==="mv"&&(t.dataset.m==="to"||t.dataset.m==="tl")){Object.keys(m).filter(k=>k.startsWith("fm_")).forEach(k=>delete m[k]);if(t.dataset.m==="to")m.tl="";render()}}if(t.dataset.fi!==undefined){const f=m.fields[t.dataset.fi];f[t.dataset.p]=t.value;if(t.dataset.p==="t")render()}}
 });
 document.addEventListener("change",async e=>{
   const t=e.target,a=t.dataset.a;
   if(a==="xlfile"&&t.files[0]){await readXl(t.files[0]);return}
+  if(a==="auk"||a==="aug"){V[a]=t.value;render();return}
   if(a==="efilt"){V.egrp=t.value;render();return}
   if(a==="sortf"){const tt=S.tpls.find(x=>x.id===V.tpl);tt.sortF=t.value;save();render();return}
   if(a==="ord"){S.ord=t.value;save();render();return}
@@ -547,11 +588,11 @@ document.addEventListener("click",async e=>{
   const el=e.target.closest("[data-a]");if(!el||el.tagName==="INPUT"||el.tagName==="SELECT")return;
   let a=el.dataset.a;if(a==="fabgo"){V.modal=null;a=el.dataset.k}
   const id=el.dataset.id,m=V.modal,t=S.tpls.find(x=>x.id===V.tpl);
-  if(a==="tab"){V.pend={};V.tab=el.dataset.k;V.tpl=null;V.moves=false;V.search=false;V.lq="";V.modal=null}
+  if(a==="tab"){V.pend={};V.tab=el.dataset.k;V.tpl=null;V.moves=false;V.search=false;V.types=false;V.lq="";V.modal=null}
   else if(a==="open"){V.tpl=id;V.lq=""}
   else if(a==="cfok"){if(m.word&&String(m.typed||"").trim().toUpperCase()!==m.word){toast("Escribe "+m.word+" para confirmar");return}const f=m.fn;V.modal=null;f()}
   else if(a==="opengrp")V.grp=id;
-  else if(a==="back"){V.pend={};if(V.search)V.search=false;else if(V.moves)V.moves=false;else if(V.tpl)V.tpl=null;else V.grp=null}
+  else if(a==="back"){V.pend={};if(V.types)V.types=false;else if(V.search)V.search=false;else if(V.moves)V.moves=false;else if(V.tpl)V.tpl=null;else V.grp=null}
   else if(a==="newtpl")V.modal={k:"tpl",name:"",desc:"",gid:V.grp==="none"?"":(V.grp||""),fields:[{n:"",t:"text",o:""}]};
   else if(a==="edtpl")V.modal={k:"tpl",id:t.id,name:t.name,desc:t.desc||"",gid:t.gid||"",fields:t.fields.map(f=>({...f}))};
   else if(a==="preset"){const P=S.presets.find(x=>x.id===id);m.name=m.name||P.name;m.fields=P.fields.map(f=>({n:f.n,t:f.t,o:f.o||""}))}
@@ -567,26 +608,26 @@ document.addEventListener("click",async e=>{
     if(!m.name.trim()||!fs.length){toast("Ponle nombre y al menos un campo");return}
     m.name=U(m.name.trim());
     if(m.pre){const P=S.presets.find(q=>q.id===m.preid);if(P){P.name=m.name.trim();P.fields=fs}else S.presets.push({id:uid(),name:m.name.trim(),fields:fs})}
-    else if(m.id){const x=S.tpls.find(q=>q.id===m.id);x.name=m.name.trim();x.fields=fs;x.gid=m.gid||undefined;x.desc=(m.desc||"").trim()}
-    else S.tpls.push({id:uid(),name:m.name.trim(),desc:(m.desc||"").trim(),fields:fs,gid:m.gid||undefined});
+    else if(m.id){const x=S.tpls.find(q=>q.id===m.id);x.name=m.name.trim();x.fields=fs;x.gid=m.gid||undefined;x.desc=(m.desc||"").trim();aud("Lista","Editada: "+x.name,gnm(x.gid))}
+    else{const nt2={id:uid(),name:m.name.trim(),desc:(m.desc||"").trim(),fields:fs,gid:m.gid||undefined};S.tpls.push(nt2);aud("Lista","Creada: "+nt2.name,gnm(nt2.gid),fs.length+" campos")}
     save();V.modal=null}
-  else if(a==="deltpl"){ask("¿Borrar la lista y todos sus registros?",()=>{ask("Última verificación: esto no se puede deshacer. Escribe BORRAR para confirmar.",()=>{S.tpls=S.tpls.filter(x=>x.id!==t.id);delete S.recs[t.id];V.tpl=null;save()},"BORRAR")})}
+  else if(a==="deltpl"){ask("¿Borrar la lista y todos sus registros?",()=>{ask("Última verificación: esto no se puede deshacer. Escribe BORRAR para confirmar.",()=>{aud("Lista","Borrada: "+t.name,gnm(t.gid),(S.recs[t.id]||[]).length+" registro(s)");S.tpls=S.tpls.filter(x=>x.id!==t.id);delete S.recs[t.id];V.tpl=null;save()},"BORRAR")})}
   else if(a==="newrec")V.modal={k:"rec",tid:V.tpl};
   else if(a==="edrec")V.modal={k:"rec",tid:V.tpl,rid:id};
   else if(a==="delrec"){const list=S.recs[t.id]||[],i=list.findIndex(x=>x._id===id);
-    if(i>=0){const rec=list.splice(i,1)[0];
-      if(save()){V.modal=null;showUndo("Registro borrado",()=>{const l2=S.recs[t.id]=S.recs[t.id]||[];l2.splice(Math.min(i,l2.length),0,rec);save();render()})}
-      else list.splice(i,0,rec)}}
+    if(i>=0){const rec=list.splice(i,1)[0];aud("Borrado",recLabel(t,rec),gnm(t.gid));
+      if(save()){V.modal=null;showUndo("Registro borrado",()=>{const l2=S.recs[t.id]=S.recs[t.id]||[];l2.splice(Math.min(i,l2.length),0,rec);aud("Deshacer","Registro restaurado: "+recLabel(t,rec),gnm(t.gid));save();render()})}
+      else{list.splice(i,0,rec);S.audit.pop()}}}
   else if(a==="rd")V.modal={k:"rd",tid:V.tpl,rid:id,ncopy:"1"};
   else if(a==="dup"){const list=S.recs[t.id]||[],i=list.findIndex(x=>x._id===id);
-    if(i>=0){const n=Math.max(1,Math.min(50,parseInt(m.ncopy)||1)),copies=[];for(let k=0;k<n;k++)copies.push({...list[i],_id:uid(),_st:undefined});
-      list.splice(i+1,0,...copies);
+    if(i>=0){const n=Math.max(1,Math.min(50,parseInt(m.ncopy)||1)),copies=[];for(let k=0;k<n;k++)copies.push({...list[i],_id:uid(),_st:undefined,_h:undefined});
+      list.splice(i+1,0,...copies);aud("Creado",recLabel(t,list[i]),gnm(t.gid),"Duplicado ×"+n);
       if(save()){if(n===1){V.modal={k:"rec",tid:t.id,rid:copies[0]._id};toast("Copia creada: cámbiale lo que haga falta")}else{V.modal=null;toast(n+" copias creadas")}}
       else copies.forEach(c=>{const j=list.indexOf(c);if(j>=0)list.splice(j,1)})}}
   else if(a==="undo"){const f=undoFn;hideUndo();if(f)f();return}
   else if(a==="gsearch"){V.search=true;V.gsq=""}
-  else if(a==="anew"){const sel={},q=fold(V.lq||"");if(q&&t)(S.recs[t.id]||[]).forEach(r=>{if(t.fields.some(f=>fold(r[f.id]).includes(q)))sel[t.id+"|"+r._id]=true});V.modal={k:"alert",id:"",name:"",min:"",q:"",sel}}
-  else if(a==="aedit"){const al=(S.alerts||[]).find(x=>x.id===id);if(al)V.modal={k:"alert",id:al.id,name:al.name,min:String(al.min),q:"",sel:Object.fromEntries(al.items.map(x=>[x.t+"|"+x.r,true]))}}
+  else if(a==="anew"){const sel={},q=fold(V.lq||"");if(q&&t)(S.recs[t.id]||[]).forEach(r=>{if(t.fields.some(f=>fold(r[f.id]).includes(q))||fold(r._tp).includes(q))sel[t.id+"|"+r._id]=true});V.modal={k:"alert",id:"",name:"",min:"",q:"",sel,types:[]}}
+  else if(a==="aedit"){const al=(S.alerts||[]).find(x=>x.id===id);if(al)V.modal={k:"alert",id:al.id,name:al.name,min:String(al.min),q:"",sel:Object.fromEntries(al.items.map(x=>[x.t+"|"+x.r,true])),types:(al.types||[]).slice()}}
   else if(a==="atog"){m.sel[el.dataset.k]=!m.sel[el.dataset.k];$("#al").innerHTML=alHTML(m);$("#asum").textContent=alText(m);return}
   else if(a==="asall"){alCands(m).forEach(x=>m.sel[x.k]=true);$("#al").innerHTML=alHTML(m);$("#asum").textContent=alText(m);return}
   else if(a==="asnone"){m.sel={};$("#al").innerHTML=alHTML(m);$("#asum").textContent=alText(m);return}
@@ -594,11 +635,11 @@ document.addEventListener("click",async e=>{
     const items=Object.keys(m.sel).filter(k=>m.sel[k]).map(k=>{const p=k.split("|");return{t:p[0],r:p[1]}}),mn=parseFloat(m.min);
     if(!String(m.name||"").trim()){toast("Ponle un nombre a la alerta");return}
     if(isNaN(mn)||mn<0){toast("Escribe el mínimo (un número)");return}
-    if(!items.length){toast("Marca al menos un registro");return}
+    if(!items.length&&!(m.types||[]).length){toast("Marca al menos un registro o un tipo");return}
     S.alerts=S.alerts||[];
-    if(m.id){const al=S.alerts.find(x=>x.id===m.id);al.name=m.name.trim();al.min=mn;al.items=items}else S.alerts.push({id:uid(),name:m.name.trim(),min:mn,items});
+    if(m.id){const al=S.alerts.find(x=>x.id===m.id);al.name=m.name.trim();al.min=mn;al.items=items;al.types=(m.types||[]).slice()}else S.alerts.push({id:uid(),name:m.name.trim(),min:mn,items,types:(m.types||[]).slice()});aud("Alerta",(m.id?"Editada: ":"Creada: ")+m.name.trim(),"","mínimo "+mn);
     save();V.modal=null;toast("Alerta guardada")}
-  else if(a==="adel")ask("¿Borrar esta alerta?",()=>{S.alerts=S.alerts.filter(x=>x.id!==m.id);save();toast("Alerta borrada")});
+  else if(a==="adel")ask("¿Borrar esta alerta?",()=>{aud("Alerta","Borrada: "+m.name,"");S.alerts=S.alerts.filter(x=>x.id!==m.id);save();toast("Alerta borrada")});
   else if(a==="loanopen")V.modal={k:"loan",tid:V.tpl,rid:id,to:"",note:""};
   else if(a==="dmgopen")V.modal={k:"dmg",tid:V.tpl,rid:id,note:""};
   else if(a==="loansave"||a==="dmgsave"){
@@ -606,12 +647,12 @@ document.addEventListener("click",async e=>{
     const loan=a==="loansave";if(loan&&!m.to){toast("Escoge el grupo al que se presta");return}
     r._st=loan?{k:"loan",to:m.to,note:(m.note||"").trim(),date:todayS()}:{k:"dmg",note:(m.note||"").trim(),date:todayS()};
     if(loan)logSt("Préstamo",tt,r,gnm(tt.gid),gnm(m.to),tt.name,"");else logSt("Dañado",tt,r,gnm(tt.gid),"Dañados","","");
-    if(save()){V.modal=null;toast(loan?"Prestado a "+gnm(m.to):"Marcado como dañado")}else{delete r._st;S.moves.pop()}}
+    if(save()){V.modal=null;toast(loan?"Prestado a "+gnm(m.to):"Marcado como dañado")}else{delete r._st;S.moves.pop();S.audit.pop();if(r._h)r._h.pop()}}
   else if(a==="stclear"){
     const tt=S.tpls.find(x=>x.id===(el.dataset.t||V.tpl)),r=tt&&(S.recs[tt.id]||[]).find(x=>x._id===id);
     if(r&&r._st){const s0=r._st;delete r._st;
       if(s0.k==="loan")logSt("Devolución",tt,r,gnm(s0.to),gnm(tt.gid),"",tt.name);else logSt("Reparado",tt,r,"Dañados",gnm(tt.gid),"",tt.name);
-      if(save()){V.modal=null;toast(s0.k==="loan"?"Devuelto":"Marcado como reparado")}else{r._st=s0;S.moves.pop()}}}
+      if(save()){V.modal=null;toast(s0.k==="loan"?"Devuelto":"Marcado como reparado")}else{r._st=s0;S.moves.pop();S.audit.pop();if(r._h)r._h.pop()}}}
   else if(a==="eview"){const tt=S.tpls.find(x=>x.id===el.dataset.t),r=tt&&(S.recs[tt.id]||[]).find(x=>x._id===id);if(tt&&r){V.tab="inv";V.grp=tt.gid||"none";V.tpl=tt.id;V.lq=String(recTitle(tt,r));V.modal=null}}
   else if(a==="fab")V.modal={k:"fab"};
   else if(a==="sec"){V.sec=V.sec||{};V.sec[el.dataset.k]=!V.sec[el.dataset.k]}
@@ -620,7 +661,12 @@ document.addEventListener("click",async e=>{
   else if(a==="saverec"){
     const o={};document.querySelectorAll("[data-rf]").forEach(i=>{const v=i.value.trim();o[i.dataset.rf]=i.type==="number"?v:U(v)});
     const tt=S.tpls.find(x=>x.id===m.tid);S.recs[tt.id]=S.recs[tt.id]||[];
-    if(m.rid)Object.assign(S.recs[tt.id].find(r=>r._id===m.rid),o);else S.recs[tt.id].push({_id:uid(),...o});
+    if(m.rid){const rec0=S.recs[tt.id].find(r=>r._id===m.rid),old={...rec0};Object.assign(rec0,o);
+      const ch=tt.fields.filter(f=>String(old[f.id]||"")!==String(rec0[f.id]||"")).slice(0,4).map(f=>f.n+": "+(old[f.id]||"—")+" → "+(rec0[f.id]||"—"));
+      if(String(old._min||"")!==String(rec0._min||""))ch.push("Mínimo: "+(old._min||"—")+" → "+(rec0._min||"—"));
+      if(String(old._tp||"")!==String(rec0._tp||""))ch.push("Tipo: "+(old._tp||"—")+" → "+(rec0._tp||"—"));
+      if(ch.length)aud("Editado",recLabel(tt,rec0),gnm(tt.gid),ch.join(" · "))}
+    else{const nr0={_id:uid(),...o};S.recs[tt.id].push(nr0);aud("Creado",recLabel(tt,nr0),gnm(tt.gid))}
     save();V.modal=el.dataset.more?{k:"rec",tid:tt.id}:null;if(el.dataset.more)toast("Guardado")}
   else if(a==="xlsx")exportXlsx(t);
   else if(a==="xmulti")V.modal={k:"xsel",sel:{},name:"Inventario"};
@@ -651,14 +697,24 @@ document.addEventListener("click",async e=>{
   else if(a==="pnone"){m.o.tpls.forEach(t=>m.sl[t.id]=false);Object.keys(m.sx).forEach(k=>m.sx[k]=false)}
   else if(a==="pickok"){applyPick(m)}
   else if(a==="upd"){forceUpdate();return}
+  else if(a==="tipos")V.types=true;
+  else if(a==="mtab")V.mtab=el.dataset.k;
+  else if(a==="audxl"){xlAudit();return}
+  else if(a==="auddel")ask("¿Borrar toda la auditoría?",()=>{ask("Última verificación: esto no se puede deshacer. Escribe BORRAR para confirmar.",()=>{S.audit=[];save();toast("Auditoría borrada")},"BORRAR")});
+  else if(a==="atp"){m.types=m.types||[];const i=m.types.findIndex(y=>nm(y)===nm(el.dataset.k));if(i>=0)m.types.splice(i,1);else m.types.push(el.dataset.k)}
+  else if(a==="atnew")V.modal={k:"alert",id:"",name:"Tipo "+el.dataset.k,min:"",q:"",sel:{},types:[el.dataset.k]};
+  else if(a==="tipoask"){const q=fold(V.lq||""),ids=(S.recs[t.id]||[]).filter(r=>t.fields.some(f=>fold(r[f.id]).includes(q))||fold(r._tp).includes(q)).map(r=>r._id);V.modal={k:"tipo",tid:t.id,ids,val:""}}
+  else if(a==="tiposave"){const tt=S.tpls.find(x=>x.id===m.tid),val=U(String(m.val||"").trim());let n=0;(S.recs[tt.id]||[]).forEach(r=>{if(m.ids.includes(r._id)){if(val)r._tp=val;else delete r._tp;n++}});aud("Tipo",tt.name,gnm(tt.gid),(val?"Tipo «"+val+"»":"Tipo quitado")+" · "+n+" registro(s)");save();V.modal=null;toast(val?"Tipo asignado a "+n+" registro(s)":"Tipo quitado de "+n+" registro(s)")}
   else if(a==="guide")V.modal={k:"guide"};
-  else if(a==="moves"){V.moves=true;V.mfo="";V.mfd=""}
+  else if(a==="moves"){V.moves=true;V.mfo="";V.mfd="";V.mtab="mov";V.auq="";V.auk="";V.aug=""}
   else if(a==="mv"){const rr=(S.recs[t.id]||[]).find(x=>x._id===id);if(rr&&rr._st){toast("Primero devuélvelo o márcalo como reparado");return}V.modal={k:"mv",tid:V.tpl,rid:id,qty:"",to:t.gid||"",tl:""}}
   else if(a==="domove"){
     const {tt,q,r:rec,tl}=mvInfo(m);
     if(!tl){toast("Escoge la lista destino");return}
     let n=1,av=1;
     if(q){av=parseFloat(rec[q.id])||0;n=parseFloat(m.qty);if(!(n>0)){toast("Escribe cuántos pasan");return}if(n>av){toast("Solo hay "+av+" disponibles");return}}
+    const nn=U(String(m.nname==null?tt.name:m.nname).trim());
+    if(tl==="new"){if(!nn){toast("Ponle un nombre a la lista nueva");return}if(S.tpls.some(x=>(x.gid||"")===(m.to||"")&&nm(x.name)===nm(nn))){toast("Ya existe una lista con ese nombre en ese grupo: escógela arriba");return}}
     let dt=tl==="new"?null:S.tpls.find(x=>x.id===tl);
     const plan=[];let added=0,skipped=0;
     if(dt){
@@ -675,33 +731,33 @@ document.addEventListener("click",async e=>{
         if(last[1]){if(used.has(last[1].id)){toast("Dos casillas van a la misma casilla del destino");return}used.add(last[1].id)}
       }
     }
-    if(!dt){dt={id:uid(),name:tt.name,desc:tt.desc,gid:m.to||undefined,fields:tt.fields.map(f=>({...f,id:uid()}))};S.tpls.push(dt);tt.fields.forEach((f,i)=>plan.push([f,dt.fields[i],"same"]))}
+    if(!dt){dt={id:uid(),name:nn,desc:tt.desc,gid:m.to||undefined,fields:tt.fields.map(f=>({...f,id:uid()}))};S.tpls.push(dt);tt.fields.forEach((f,i)=>plan.push([f,dt.fields[i],"same"]))}
     else plan.forEach(p=>{if(p[2]==="add"){const nf={...p[0],id:uid()};dt.fields.push(nf);p[1]=nf;added++}});
     const pairs=plan.filter(p=>p[1]);
     S.recs[dt.id]=S.recs[dt.id]||[];
     if(q){
       const dq=pairs.find(p=>p[0]===q)[1],others=pairs.filter(p=>p[0]!==q);
       let dr=S.recs[dt.id].find(x=>others.every(p=>nm(x[p[1].id])===nm(rec[p[0].id])));
-      if(dr)dr[dq.id]=String((parseFloat(dr[dq.id])||0)+n);
-      else{dr={_id:uid()};others.forEach(p=>dr[p[1].id]=rec[p[0].id]||"");dr[dq.id]=String(n);if(rec._min!=null)dr._min=rec._min;S.recs[dt.id].push(dr)}
+      if(dr){dr[dq.id]=String((parseFloat(dr[dq.id])||0)+n);if(rec._tp&&!dr._tp)dr._tp=rec._tp}
+      else{dr={_id:uid()};others.forEach(p=>dr[p[1].id]=rec[p[0].id]||"");dr[dq.id]=String(n);if(rec._min!=null)dr._min=rec._min;if(rec._tp)dr._tp=rec._tp;S.recs[dt.id].push(dr)}
       rec[q.id]=String(av-n);
     }else{
-      const dr={_id:uid()};pairs.forEach(p=>dr[p[1].id]=rec[p[0].id]||"");S.recs[dt.id].push(dr);
+      const dr={_id:uid()};pairs.forEach(p=>dr[p[1].id]=rec[p[0].id]||"");dr._h=(rec._h||[]).slice();pushH(dr,"Traslado",gnm(tt.gid)+" · "+tt.name+" → "+gnm(dt.gid)+" · "+dt.name);S.recs[dt.id].push(dr);
       S.recs[tt.id]=S.recs[tt.id].filter(x=>x._id!==rec._id);
     }
-    S.moves.push({id:uid(),date:new Date().toLocaleString("es-VE",{dateStyle:"short",timeStyle:"short"}),fromG:gnm(tt.gid),toG:gnm(dt.gid),from:gnm(tt.gid)+" · "+tt.name,to:gnm(dt.gid)+" · "+dt.name,list:tt.name,item:itemDesc(tt,rec),qty:q?n:""});
+    S.moves.push({id:uid(),date:new Date().toLocaleString("es-VE",{dateStyle:"short",timeStyle:"short"}),fromG:gnm(tt.gid),toG:gnm(dt.gid),from:gnm(tt.gid)+" · "+tt.name,to:gnm(dt.gid)+" · "+dt.name,list:tt.name,item:itemDesc(tt,rec),qty:q?n:""});aud("Movido",tt.name+" › "+itemDesc(tt,rec),gnm(tt.gid),"→ "+gnm(dt.gid)+" · "+dt.name+(q?" · "+n+" de "+av:""));
     if(save()){V.modal=null;toast("Listo"+(added?" · "+added+" casilla(s) agregada(s)":"")+(skipped?" · "+skipped+" dato(s) no se llevaron":""))}}
   else if(a==="fup"){const i=+el.dataset.i;if(i>0){const x=m.fields[i];m.fields[i]=m.fields[i-1];m.fields[i-1]=x}}
   else if(a==="fdn"){const i=+el.dataset.i;if(i<m.fields.length-1){const x=m.fields[i];m.fields[i]=m.fields[i+1];m.fields[i+1]=x}}
   else if(a==="sortd"){t.sortD=t.sortD==="desc"?"asc":"desc";save()}
   else if(a==="qminus"||a==="qplus"){const q=t.fields.find(f=>f.t==="qty"),r=S.recs[t.id].find(x=>x._id===id),st=a==="qplus"?1:-1,cur=parseFloat(r[q.id])||0;
-    if(S.cfq===false){r[q.id]=String(Math.max(0,cur+st));save()}
+    if(S.cfq===false){const nv=Math.max(0,cur+st);aud("Cantidad",recLabel(t,r),gnm(t.gid),cur+" → "+nv);r[q.id]=String(nv);save()}
     else{V.pend=V.pend||{};const d=(V.pend[id]||0)+st;if(cur+d<0){toast("No hay tantas");return}if(d===0)delete V.pend[id];else V.pend[id]=d}}
-  else if(a==="qok"){const q=t.fields.find(f=>f.t==="qty"),r=S.recs[t.id].find(x=>x._id===id),d=pd(r);if(d){r[q.id]=String(Math.max(0,(parseFloat(r[q.id])||0)+d));delete V.pend[id];save();toast("Cantidad actualizada")}}
+  else if(a==="qok"){const q=t.fields.find(f=>f.t==="qty"),r=S.recs[t.id].find(x=>x._id===id),d=pd(r);if(d){const old=parseFloat(r[q.id])||0,nv=Math.max(0,old+d);aud("Cantidad",recLabel(t,r),gnm(t.gid),old+" → "+nv);r[q.id]=String(nv);delete V.pend[id];save();toast("Cantidad actualizada")}}
   else if(a==="qno"){if(V.pend)delete V.pend[id]}
   else if(a==="qset"){const q=t.fields.find(f=>f.t==="qty"),r=S.recs[t.id].find(x=>x._id===id);V.modal={k:"qty",tid:t.id,rid:id,old:String(parseFloat(r[q.id])||0),val:String(parseFloat(r[q.id])||0)}}
   else if(a==="qadd"){m.val=String(Math.max(0,(parseFloat(m.val)||0)+(+el.dataset.n)))}
-  else if(a==="qsave"){const tt=S.tpls.find(x=>x.id===m.tid),q=tt.fields.find(f=>f.t==="qty"),r=S.recs[tt.id].find(x=>x._id===m.rid),n=parseFloat(m.val);if(isNaN(n)||n<0){toast("Cantidad no válida");return}r[q.id]=String(n);save();V.modal=null}
+  else if(a==="qsave"){const tt=S.tpls.find(x=>x.id===m.tid),q=tt.fields.find(f=>f.t==="qty"),r=S.recs[tt.id].find(x=>x._id===m.rid),n=parseFloat(m.val);if(isNaN(n)||n<0){toast("Cantidad no válida");return}aud("Cantidad",recLabel(tt,r),gnm(tt.gid),(parseFloat(r[q.id])||0)+" → "+n);r[q.id]=String(n);save();V.modal=null}
   else if(a==="tgl"){S[el.dataset.k]=!S[el.dataset.k];save()}
   else if(a==="xlsxg")exportGroup(V.grp);
   else if(a==="newgrp")V.modal={k:"grp",name:"",copy:"",color:PAL[S.groups.length%PAL.length]};
@@ -710,12 +766,12 @@ document.addEventListener("click",async e=>{
   else if(a==="edgrp")V.modal={k:"grp",id:V.grp,name:S.groups.find(x=>x.id===V.grp).name,color:gc(S.groups.find(x=>x.id===V.grp))};
   else if(a==="savegrp"){
     if(!m.name.trim()){toast("Ponle un nombre al grupo");return}m.name=U(m.name.trim());
-    if(m.id){const G=S.groups.find(x=>x.id===m.id);G.name=m.name.trim();G.color=m.color}
-    else{const g={id:uid(),name:m.name.trim(),color:m.color};S.groups.push(g);
+    if(m.id){const G=S.groups.find(x=>x.id===m.id),old=G.name;G.name=m.name.trim();G.color=m.color;if(old!==G.name)aud("Grupo","Renombrado: "+old+" → "+G.name,G.name)}
+    else{const g={id:uid(),name:m.name.trim(),color:m.color};S.groups.push(g);aud("Grupo","Creado: "+g.name,g.name);
       if(m.copy)S.tpls.filter(x=>x.gid===m.copy).forEach(x=>S.tpls.push({id:uid(),name:x.name,desc:x.desc,gid:g.id,fields:x.fields.map(f=>({...f,id:uid()}))}));
       V.grp=g.id}
     save();V.modal=null}
-  else if(a==="delgrp"){ask("¿Borrar este grupo con todas sus listas y registros?",()=>{ask("Última verificación: esto no se puede deshacer. Escribe BORRAR para confirmar.",()=>{S.tpls.filter(x=>x.gid===V.grp).forEach(x=>delete S.recs[x.id]);S.tpls=S.tpls.filter(x=>x.gid!==V.grp);S.groups=S.groups.filter(x=>x.id!==V.grp);V.grp=null;save()},"BORRAR")})}
+  else if(a==="delgrp"){ask("¿Borrar este grupo con todas sus listas y registros?",()=>{ask("Última verificación: esto no se puede deshacer. Escribe BORRAR para confirmar.",()=>{const g0=S.groups.find(x=>x.id===V.grp);aud("Grupo","Borrado: "+(g0?g0.name:"grupo"),g0?g0.name:"",S.tpls.filter(x=>x.gid===V.grp).length+" lista(s)");S.tpls.filter(x=>x.gid===V.grp).forEach(x=>delete S.recs[x.id]);S.tpls=S.tpls.filter(x=>x.gid!==V.grp);S.groups=S.groups.filter(x=>x.id!==V.grp);V.grp=null;save()},"BORRAR")})}
   else if(a==="newpre")V.modal={k:"tpl",pre:1,name:"",fields:[{n:"",t:"text",o:""}]};
   else if(a==="edpre"){const P=S.presets.find(x=>x.id===id);V.modal={k:"tpl",pre:1,preid:id,name:P.name,fields:P.fields.map(f=>({...f}))}}
   else if(a==="delpre"){ask("¿Borrar esta plantilla? Las listas ya creadas no se afectan.",()=>{S.presets=S.presets.filter(x=>x.id!==m.preid);V.modal=null;save()})}
